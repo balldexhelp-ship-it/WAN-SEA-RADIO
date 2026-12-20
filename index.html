@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24..48,400,0,0&icon_names=add,delete,graphic_eq,library_music,music_note,pause,play_arrow,queue_music,repeat,shuffle,skip_next,skip_previous,volume_off,volume_up" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24..48,400,0,0&icon_names=add,close,delete,graphic_eq,library_music,music_note,pause,play_arrow,queue_music,repeat,shuffle,skip_next,skip_previous,upload_file,videocam,volume_off,volume_up" />
 
   <style>
     :root {
@@ -46,7 +46,7 @@
       user-select: none;
     }
 
-    /* Hidden YouTube IFrame container (meets official 200x200 minimum) */
+    /* Hidden official YouTube Player container (meets official 200x200 minimum) */
     #yt-hidden-wrap {
       position: fixed;
       bottom: 0;
@@ -57,6 +57,11 @@
       pointer-events: none;
       z-index: -1;
       overflow: hidden;
+    }
+
+    /* Hidden local video audio/media engine */
+    #local-video-engine {
+      display: none;
     }
 
     /* Top bar */
@@ -190,9 +195,56 @@
       color: var(--on-surface-variant);
     }
 
-    /* Progress Bar */
+    /* Android Auto-inspired Animated Progress Bar */
     .progress-wrap {
       margin-top: 20px;
+    }
+
+    .auto-progress-track {
+      position: relative;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-high);
+      overflow: hidden;
+    }
+
+    .auto-progress-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #E26D38, var(--primary), #FFB58A);
+      transition: width 0.25s linear;
+    }
+
+    .auto-progress-pulse {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 36%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(255, 219, 204, 0.55), transparent);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .playing .auto-progress-pulse {
+      opacity: 1;
+      animation: autoWave 1.8s ease-in-out infinite;
+    }
+
+    @keyframes autoWave {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(340%); }
+    }
+
+    .seek-overlay {
+      position: relative;
+      margin-top: -10px;
+      height: 18px;
+      display: flex;
+      align-items: center;
     }
 
     .slider {
@@ -201,9 +253,15 @@
       width: 100%;
       height: 6px;
       border-radius: 999px;
-      background: var(--surface-high);
+      background: transparent;
       outline: none;
       cursor: pointer;
+      position: relative;
+      z-index: 2;
+    }
+
+    .slider.volume-slider {
+      background: var(--surface-high);
     }
 
     .slider::-webkit-slider-thumb {
@@ -214,7 +272,17 @@
       border-radius: 50%;
       background: var(--primary);
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+      transition: transform 0.12s ease;
+    }
+
+    .playing .seek-overlay .slider::-webkit-slider-thumb {
+      animation: thumbGlow 1.8s ease-in-out infinite;
+    }
+
+    @keyframes thumbGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 138, 80, 0.45); }
+      50% { transform: scale(1.16); box-shadow: 0 0 0 7px rgba(255, 138, 80, 0); }
     }
 
     .slider::-moz-range-thumb {
@@ -231,7 +299,7 @@
       justify-content: space-between;
       font-size: 12px;
       color: var(--muted);
-      margin-top: 6px;
+      margin-top: 2px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -314,8 +382,16 @@
     .section-header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
       margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .section-icon {
@@ -335,7 +411,7 @@
       color: var(--on-surface-heading);
     }
 
-    /* Add Track Form */
+    /* Forms & Buttons */
     .form-grid {
       display: flex;
       gap: 10px;
@@ -374,8 +450,37 @@
       white-space: nowrap;
     }
 
-    .btn-filled:hover {
-      filter: brightness(1.06);
+    .btn-tonal {
+      border: 1px solid var(--outline);
+      border-radius: 999px;
+      background: var(--surface-high);
+      color: var(--on-surface-heading);
+      font-weight: 500;
+      font-size: 14px;
+      font-family: inherit;
+      padding: 11px 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-text {
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      font-size: 14px;
+      font-family: inherit;
+      padding: 11px 18px;
+      cursor: pointer;
+    }
+
+    .btn-text:hover {
+      background: var(--surface-high);
+      color: var(--on-surface-heading);
     }
 
     .helper-text {
@@ -426,7 +531,18 @@
       border-radius: 10px;
       object-fit: cover;
       background: var(--surface-high);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
       flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .queue-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .queue-info {
@@ -455,6 +571,97 @@
       font-size: 14px;
       padding: 20px 10px;
     }
+
+    /* Material 3 Upload Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 8, 6, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 16px 42px rgba(0,0,0,0.55);
+      border: 1px solid var(--outline);
+    }
+
+    .modal-banner {
+      width: 100%;
+      max-height: 190px;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-high);
+    }
+
+    .modal-body {
+      padding: 22px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--on-surface-heading);
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-bottom: 8px;
+    }
+
+    .modal-file-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-low);
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 22px;
+    }
   </style>
 </head>
 <body>
@@ -463,6 +670,12 @@
   <div id="yt-hidden-wrap">
     <div id="yt-player"></div>
   </div>
+
+  <!-- Hidden video media engine for uploaded video files -->
+  <video id="local-video-engine" playsinline></video>
+
+  <!-- Hidden video-only file picker -->
+  <input type="file" id="video-upload-input" accept="video/*" hidden />
 
   <!-- Top bar -->
   <header class="top-bar">
@@ -505,7 +718,7 @@
   <main class="container">
 
     <!-- Material 3 Audio Player Card -->
-    <section class="card">
+    <section class="card" id="player-card">
       <div class="now-playing-top">
         <div class="art-box">
           <img id="cover-art" alt="Track artwork" />
@@ -518,12 +731,18 @@
             <span id="player-status">Ready</span>
           </div>
           <div class="track-title" id="current-title">No track selected</div>
-          <div class="track-sub" id="current-sub">Add a YouTube link below or pick a song from your station queue</div>
+          <div class="track-sub" id="current-sub">Add a YouTube link or upload a video track below</div>
         </div>
       </div>
 
       <div class="progress-wrap">
-        <input type="range" id="seek-bar" class="slider" min="0" max="100" value="0" aria-label="Seek" />
+        <div class="auto-progress-track">
+          <div class="auto-progress-fill" id="auto-progress-fill"></div>
+          <div class="auto-progress-pulse"></div>
+        </div>
+        <div class="seek-overlay">
+          <input type="range" id="seek-bar" class="slider" min="0" max="100" value="0" aria-label="Seek" />
+        </div>
         <div class="time-row">
           <span id="current-time">0:00</span>
           <span id="total-time">0:00</span>
@@ -553,18 +772,24 @@
           <button class="icon-btn" id="mute-btn" title="Mute / Unmute">
             <span class="material-symbols-outlined" id="volume-icon">volume_up</span>
           </button>
-          <input type="range" id="volume-bar" class="slider" min="0" max="100" value="80" aria-label="Volume" />
+          <input type="range" id="volume-bar" class="slider volume-slider" min="0" max="100" value="80" aria-label="Volume" />
         </div>
       </div>
     </section>
 
-    <!-- Add to Station (Saved in localStorage) -->
+    <!-- Add YouTube or Upload Video Card -->
     <section class="card">
       <div class="section-header">
-        <div class="section-icon">
-          <span class="material-symbols-outlined">library_music</span>
+        <div class="section-left">
+          <div class="section-icon">
+            <span class="material-symbols-outlined">library_music</span>
+          </div>
+          <div class="section-title">Add track to your radio</div>
         </div>
-        <div class="section-title">Add track to your radio</div>
+        <button type="button" class="btn-tonal" id="open-upload-btn">
+          <span class="material-symbols-outlined" style="font-size: 20px;">upload_file</span>
+          Upload video
+        </button>
       </div>
 
       <form id="add-form" class="form-grid">
@@ -577,17 +802,19 @@
       </form>
       <div id="form-error" class="error-msg">Please enter a valid YouTube link or video ID.</div>
       <div class="helper-text">
-        Your tracks, volume, shuffle, and repeat settings are saved automatically in your browser's local storage.
+        Uploads must be video files. YouTube tracks, settings, and uploaded-video storage preferences persist in your browser.
       </div>
     </section>
 
     <!-- Queue Card -->
     <section class="card">
       <div class="section-header">
-        <div class="section-icon">
-          <span class="material-symbols-outlined">queue_music</span>
+        <div class="section-left">
+          <div class="section-icon">
+            <span class="material-symbols-outlined">queue_music</span>
+          </div>
+          <div class="section-title">Station queue</div>
         </div>
-        <div class="section-title">Station queue</div>
       </div>
 
       <div id="queue-list" class="queue-list"></div>
@@ -595,30 +822,80 @@
 
   </main>
 
+  <!-- Upload Metadata Modal -->
+  <div class="modal-backdrop" id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title">
+    <div class="modal-card">
+      <img
+        src="https://i.postimg.cc/W4fkqJ9t/Untitled5-20261220101840.png"
+        alt="WAN SEA RADIO Upload Banner"
+        class="modal-banner"
+      />
+      <div class="modal-body">
+        <div class="modal-title" id="upload-modal-title">
+          To upload your music you need to fill out the information below :D
+        </div>
+
+        <form id="upload-modal-form">
+          <label for="upload-name-input" class="field-label">Name your music upload *</label>
+          <input
+            type="text"
+            id="upload-name-input"
+            class="input"
+            style="width: 100%;"
+            placeholder="Enter a name for your upload"
+            required
+          />
+          <div class="modal-file-meta" id="upload-file-meta"></div>
+          <div class="error-msg" id="upload-error">Please enter a name for your music upload.</div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="save-local-checkbox" checked />
+            <span>Save this uploaded video using local storage.</span>
+          </label>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-text" id="cancel-upload-btn">Cancel</button>
+            <button type="submit" class="btn-filled">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const STORAGE_KEY = 'wan_sea_radio_data_v1';
+    const STORAGE_KEY = 'wan_sea_radio_data_v2';
+    const DB_NAME = 'wan_sea_radio_videos_db';
+    const DB_STORE = 'videos';
 
     const state = {
       tracks: [],
       currentIndex: -1,
       isPlaying: false,
+      activeSource: null, // 'youtube' | 'local' | null
       shuffle: false,
       repeat: false,
       volume: 80,
       muted: false
     };
 
+    let pendingUploadFile = null;
+    let currentBlobUrl = null;
     let player = null;
     let playerReady = false;
     let progressTimer = null;
     let isSeeking = false;
 
+    const videoEngine = document.getElementById('local-video-engine');
+    const fileInput = document.getElementById('video-upload-input');
+
     const el = {
+      playerCard: document.getElementById('player-card'),
       status: document.getElementById('player-status'),
       title: document.getElementById('current-title'),
       sub: document.getElementById('current-sub'),
       cover: document.getElementById('cover-art'),
       coverFallback: document.getElementById('cover-fallback'),
+      autoProgressFill: document.getElementById('auto-progress-fill'),
       seekBar: document.getElementById('seek-bar'),
       currentTime: document.getElementById('current-time'),
       totalTime: document.getElementById('total-time'),
@@ -635,8 +912,61 @@
       urlInput: document.getElementById('yt-url-input'),
       titleInput: document.getElementById('yt-title-input'),
       formError: document.getElementById('form-error'),
+      openUploadBtn: document.getElementById('open-upload-btn'),
+      uploadModal: document.getElementById('upload-modal'),
+      uploadModalForm: document.getElementById('upload-modal-form'),
+      uploadNameInput: document.getElementById('upload-name-input'),
+      uploadFileMeta: document.getElementById('upload-file-meta'),
+      uploadError: document.getElementById('upload-error'),
+      saveLocalCheckbox: document.getElementById('save-local-checkbox'),
+      cancelUploadBtn: document.getElementById('cancel-upload-btn'),
       queueList: document.getElementById('queue-list')
     };
+
+    // IndexedDB helper for persisting uploaded video blobs
+    function openVideoDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            db.createObjectStore(DB_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveVideoBlob(id, file) {
+      const db = await openVideoDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, 'readwrite');
+        tx.objectStore(DB_STORE).put({ id, blob: file, name: file.name, type: file.type });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getVideoBlob(id) {
+      const db = await openVideoDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, 'readonly');
+        const req = tx.objectStore(DB_STORE).get(id);
+        req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function deleteVideoBlob(id) {
+      const db = await openVideoDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, 'readwrite');
+        tx.objectStore(DB_STORE).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
 
     function loadState() {
       try {
@@ -654,8 +984,15 @@
     }
 
     function saveState() {
+      const serializableTracks = state.tracks.map(t => ({
+        id: t.id,
+        type: t.type || 'youtube',
+        title: t.title,
+        saveLocal: Boolean(t.saveLocal),
+        fileName: t.fileName || null
+      }));
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        tracks: state.tracks,
+        tracks: serializableTracks,
         currentIndex: state.currentIndex,
         shuffle: state.shuffle,
         repeat: state.repeat,
@@ -687,37 +1024,55 @@
       return `${m}:${s < 10 ? '0' : ''}${s}`;
     }
 
+    function setProgressVisual(ratio) {
+      const pct = Math.max(0, Math.min(100, (ratio || 0) * 100));
+      el.autoProgressFill.style.width = `${pct}%`;
+      if (!isSeeking) el.seekBar.value = pct;
+    }
+
     function updateToggleUI() {
       el.shuffleBtn.classList.toggle('active', state.shuffle);
       el.repeatBtn.classList.toggle('active', state.repeat);
       el.volumeBar.value = state.muted ? 0 : state.volume;
       el.volumeIcon.textContent = (state.muted || state.volume === 0) ? 'volume_off' : 'volume_up';
       el.playIcon.textContent = state.isPlaying ? 'pause' : 'play_arrow';
+      el.playerCard.classList.toggle('playing', state.isPlaying);
     }
 
     function updateNowPlayingUI() {
       const track = state.tracks[state.currentIndex];
       if (!track) {
         el.title.textContent = 'No track selected';
-        el.sub.textContent = 'Add a YouTube link below or pick a song from your station queue';
+        el.sub.textContent = 'Add a YouTube link or upload a video track below';
         el.cover.style.display = 'none';
         el.coverFallback.style.display = 'block';
+        el.coverFallback.textContent = 'music_note';
         el.currentTime.textContent = '0:00';
         el.totalTime.textContent = '0:00';
-        el.seekBar.value = 0;
+        setProgressVisual(0);
         return;
       }
+
       el.title.textContent = track.title || `Track (${track.id})`;
-      el.sub.textContent = `YouTube ID: ${track.id}`;
-      el.cover.src = `https://i.ytimg.com/vi/${track.id}/hqdefault.jpg`;
-      el.cover.style.display = 'block';
-      el.coverFallback.style.display = 'none';
+      if (track.type === 'upload') {
+        el.sub.textContent = track.saveLocal
+          ? `Uploaded video • Saved for local storage (${track.fileName || 'video'})`
+          : `Uploaded video • Session only (${track.fileName || 'video'})`;
+        el.cover.style.display = 'none';
+        el.coverFallback.style.display = 'block';
+        el.coverFallback.textContent = 'videocam';
+      } else {
+        el.sub.textContent = `YouTube ID: ${track.id}`;
+        el.cover.src = `https://i.ytimg.com/vi/${track.id}/hqdefault.jpg`;
+        el.cover.style.display = 'block';
+        el.coverFallback.style.display = 'none';
+      }
     }
 
     function renderQueue() {
       el.queueList.innerHTML = '';
       if (!state.tracks.length) {
-        el.queueList.innerHTML = '<div class="empty-state">Your station queue is empty. Add your first YouTube track above.</div>';
+        el.queueList.innerHTML = '<div class="empty-state">Your station queue is empty. Add a YouTube link or upload a video above.</div>';
         return;
       }
 
@@ -725,10 +1080,16 @@
         const item = document.createElement('div');
         item.className = 'queue-item' + (idx === state.currentIndex ? ' active' : '');
 
-        const thumb = document.createElement('img');
+        const thumb = document.createElement('div');
         thumb.className = 'queue-thumb';
-        thumb.src = `https://i.ytimg.com/vi/${track.id}/default.jpg`;
-        thumb.alt = track.title || track.id;
+        if (track.type === 'upload') {
+          thumb.innerHTML = '<span class="material-symbols-outlined">videocam</span>';
+        } else {
+          const img = document.createElement('img');
+          img.src = `https://i.ytimg.com/vi/${track.id}/default.jpg`;
+          img.alt = track.title || track.id;
+          thumb.appendChild(img);
+        }
 
         const info = document.createElement('div');
         info.className = 'queue-info';
@@ -739,7 +1100,9 @@
 
         const sub = document.createElement('div');
         sub.className = 'queue-id';
-        sub.textContent = idx === state.currentIndex ? 'Selected in player' : `ID: ${track.id}`;
+        sub.textContent = track.type === 'upload'
+          ? (track.saveLocal ? 'Uploaded video • Local storage' : 'Uploaded video • Session only')
+          : `YouTube ID: ${track.id}`;
 
         info.appendChild(title);
         info.appendChild(sub);
@@ -757,38 +1120,92 @@
         item.appendChild(info);
         item.appendChild(delBtn);
 
-        item.addEventListener('click', () => playIndex(idx));
+        item.addEventListener('click', () => playIndex(idx, true));
         el.queueList.appendChild(item);
       });
     }
 
-    function removeTrack(idx) {
+    async function removeTrack(idx) {
+      const removed = state.tracks[idx];
+      if (removed && removed.type === 'upload') {
+        try { await deleteVideoBlob(removed.id); } catch (_) {}
+      }
+
       state.tracks.splice(idx, 1);
       if (state.tracks.length === 0) {
         state.currentIndex = -1;
         state.isPlaying = false;
+        state.activeSource = null;
+        videoEngine.pause();
         if (playerReady) player.stopVideo();
       } else if (idx === state.currentIndex) {
         state.currentIndex = idx % state.tracks.length;
-        if (playerReady) player.cueVideoById(state.tracks[state.currentIndex].id);
+        await playIndex(state.currentIndex, false);
       } else if (idx < state.currentIndex) {
         state.currentIndex -= 1;
       }
+
       saveState();
       updateNowPlayingUI();
       updateToggleUI();
       renderQueue();
     }
 
-    function playIndex(idx) {
+    function stopAllEngines() {
+      videoEngine.pause();
+      if (playerReady && state.activeSource === 'youtube') {
+        player.pauseVideo();
+      }
+    }
+
+    async function playIndex(idx, autoplay = true) {
       if (idx < 0 || idx >= state.tracks.length) return;
       state.currentIndex = idx;
+      const track = state.tracks[idx];
       saveState();
       updateNowPlayingUI();
       renderQueue();
-      if (playerReady) {
-        el.status.textContent = 'Loading...';
-        player.loadVideoById(state.tracks[idx].id);
+
+      stopAllEngines();
+
+      if (track.type === 'upload') {
+        state.activeSource = 'local';
+        let file = track.sessionFile || null;
+        if (!file && track.saveLocal) {
+          try { file = await getVideoBlob(track.id); } catch (_) {}
+        }
+        if (!file) {
+          el.status.textContent = 'Video unavailable';
+          state.isPlaying = false;
+          updateToggleUI();
+          return;
+        }
+        if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+        currentBlobUrl = URL.createObjectURL(file);
+        videoEngine.src = currentBlobUrl;
+        videoEngine.muted = state.muted;
+        videoEngine.volume = state.volume / 100;
+        if (autoplay) {
+          el.status.textContent = 'Loading...';
+          try {
+            await videoEngine.play();
+          } catch (_) {
+            el.status.textContent = 'Ready';
+          }
+        } else {
+          el.status.textContent = 'Ready';
+        }
+      } else {
+        state.activeSource = 'youtube';
+        if (playerReady) {
+          if (autoplay) {
+            el.status.textContent = 'Loading...';
+            player.loadVideoById(track.id);
+          } else {
+            player.cueVideoById(track.id);
+            el.status.textContent = 'Ready';
+          }
+        }
       }
     }
 
@@ -799,37 +1216,74 @@
         while (next === state.currentIndex) {
           next = Math.floor(Math.random() * state.tracks.length);
         }
-        playIndex(next);
+        playIndex(next, true);
       } else {
-        playIndex((state.currentIndex + 1) % state.tracks.length);
+        playIndex((state.currentIndex + 1) % state.tracks.length, true);
       }
     }
 
     function prevTrack() {
       if (!state.tracks.length) return;
-      if (playerReady && player.getCurrentTime() > 4) {
+      if (state.activeSource === 'local' && videoEngine.currentTime > 4) {
+        videoEngine.currentTime = 0;
+        return;
+      }
+      if (state.activeSource === 'youtube' && playerReady && player.getCurrentTime() > 4) {
         player.seekTo(0, true);
         return;
       }
-      playIndex((state.currentIndex - 1 + state.tracks.length) % state.tracks.length);
+      playIndex((state.currentIndex - 1 + state.tracks.length) % state.tracks.length, true);
     }
 
     function startProgressLoop() {
       stopProgressLoop();
       progressTimer = setInterval(() => {
-        if (!playerReady || isSeeking) return;
-        const duration = player.getDuration() || 0;
-        const current = player.getCurrentTime() || 0;
-        el.currentTime.textContent = formatTime(current);
-        el.totalTime.textContent = formatTime(duration);
-        el.seekBar.value = duration > 0 ? (current / duration) * 100 : 0;
-      }, 500);
+        if (isSeeking) return;
+        if (state.activeSource === 'local') {
+          const duration = videoEngine.duration || 0;
+          const current = videoEngine.currentTime || 0;
+          el.currentTime.textContent = formatTime(current);
+          el.totalTime.textContent = formatTime(duration);
+          setProgressVisual(duration > 0 ? current / duration : 0);
+        } else if (state.activeSource === 'youtube' && playerReady) {
+          const duration = player.getDuration() || 0;
+          const current = player.getCurrentTime() || 0;
+          el.currentTime.textContent = formatTime(current);
+          el.totalTime.textContent = formatTime(duration);
+          setProgressVisual(duration > 0 ? current / duration : 0);
+        }
+      }, 250);
     }
 
     function stopProgressLoop() {
       if (progressTimer) clearInterval(progressTimer);
       progressTimer = null;
     }
+
+    // Local video engine events
+    videoEngine.addEventListener('play', () => {
+      state.isPlaying = true;
+      el.status.textContent = 'Now Playing';
+      updateToggleUI();
+      startProgressLoop();
+    });
+    videoEngine.addEventListener('pause', () => {
+      if (state.activeSource === 'local') {
+        state.isPlaying = false;
+        el.status.textContent = 'Paused';
+        updateToggleUI();
+        stopProgressLoop();
+      }
+    });
+    videoEngine.addEventListener('ended', () => {
+      stopProgressLoop();
+      if (state.repeat) {
+        videoEngine.currentTime = 0;
+        videoEngine.play();
+      } else {
+        nextTrack();
+      }
+    });
 
     // Official YouTube IFrame Player API loader
     const tag = document.createElement('script');
@@ -860,7 +1314,6 @@
         }
       });
 
-      // Enforce strict-origin-when-cross-origin for GitHub Pages compatibility
       setTimeout(() => {
         const iframe = document.querySelector('#yt-hidden-wrap iframe');
         if (iframe) iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
@@ -870,13 +1323,16 @@
     function onPlayerReady() {
       playerReady = true;
       player.setVolume(state.volume);
-      if (state.currentIndex >= 0 && state.tracks[state.currentIndex]) {
-        player.cueVideoById(state.tracks[state.currentIndex].id);
+      const track = state.tracks[state.currentIndex];
+      if (track && track.type !== 'upload') {
+        state.activeSource = 'youtube';
+        player.cueVideoById(track.id);
       }
       el.status.textContent = 'Ready';
     }
 
     function onPlayerStateChange(event) {
+      if (state.activeSource !== 'youtube') return;
       if (event.data === YT.PlayerState.PLAYING) {
         state.isPlaying = true;
         el.status.textContent = 'Now Playing';
@@ -913,14 +1369,25 @@
       updateToggleUI();
     }
 
-    // Event bindings
+    // Controls
     el.playBtn.addEventListener('click', () => {
-      if (!playerReady || !state.tracks.length) return;
+      if (!state.tracks.length) return;
       if (state.currentIndex < 0) state.currentIndex = 0;
-      if (state.isPlaying) {
-        player.pauseVideo();
+      const track = state.tracks[state.currentIndex];
+
+      if (track.type === 'upload') {
+        state.activeSource = 'local';
+        if (!videoEngine.src) {
+          playIndex(state.currentIndex, true);
+          return;
+        }
+        if (videoEngine.paused) videoEngine.play();
+        else videoEngine.pause();
       } else {
-        player.playVideo();
+        state.activeSource = 'youtube';
+        if (!playerReady) return;
+        if (state.isPlaying) player.pauseVideo();
+        else player.playVideo();
       }
     });
 
@@ -942,6 +1409,8 @@
     el.volumeBar.addEventListener('input', (e) => {
       state.volume = Number(e.target.value);
       state.muted = state.volume === 0;
+      videoEngine.muted = state.muted;
+      videoEngine.volume = state.volume / 100;
       if (playerReady) {
         player.unMute();
         player.setVolume(state.volume);
@@ -951,29 +1420,35 @@
     });
 
     el.muteBtn.addEventListener('click', () => {
-      if (!playerReady) return;
       state.muted = !state.muted;
-      if (state.muted) player.mute();
-      else {
-        player.unMute();
-        player.setVolume(state.volume || 80);
+      videoEngine.muted = state.muted;
+      if (playerReady) {
+        if (state.muted) player.mute();
+        else {
+          player.unMute();
+          player.setVolume(state.volume || 80);
+        }
       }
       updateToggleUI();
     });
 
-    el.seekBar.addEventListener('input', () => {
+    el.seekBar.addEventListener('input', (e) => {
       isSeeking = true;
+      el.autoProgressFill.style.width = `${Number(e.target.value)}%`;
     });
 
     el.seekBar.addEventListener('change', (e) => {
-      if (playerReady) {
+      const ratio = Number(e.target.value) / 100;
+      if (state.activeSource === 'local' && videoEngine.duration) {
+        videoEngine.currentTime = ratio * videoEngine.duration;
+      } else if (state.activeSource === 'youtube' && playerReady) {
         const duration = player.getDuration() || 0;
-        const target = (Number(e.target.value) / 100) * duration;
-        player.seekTo(target, true);
+        player.seekTo(ratio * duration, true);
       }
       isSeeking = false;
     });
 
+    // Add YouTube track
     el.addForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const id = extractVideoId(el.urlInput.value);
@@ -985,10 +1460,12 @@
       const customTitle = el.titleInput.value.trim();
       state.tracks.push({
         id,
+        type: 'youtube',
         title: customTitle || `Track (${id})`
       });
       if (state.currentIndex === -1) {
         state.currentIndex = 0;
+        state.activeSource = 'youtube';
         if (playerReady) player.cueVideoById(id);
       }
       el.urlInput.value = '';
@@ -996,6 +1473,75 @@
       saveState();
       updateNowPlayingUI();
       renderQueue();
+    });
+
+    // Upload video flow (must be a video file)
+    el.openUploadBtn.addEventListener('click', () => {
+      fileInput.value = '';
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (!file.type || !file.type.startsWith('video/')) {
+        alert('Please choose a video file to upload.');
+        return;
+      }
+      pendingUploadFile = file;
+      el.uploadNameInput.value = '';
+      el.uploadError.style.display = 'none';
+      el.saveLocalCheckbox.checked = true;
+      el.uploadFileMeta.textContent = `Selected video: ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+      el.uploadModal.classList.add('open');
+      setTimeout(() => el.uploadNameInput.focus(), 50);
+    });
+
+    function closeUploadModal() {
+      pendingUploadFile = null;
+      el.uploadModal.classList.remove('open');
+    }
+
+    el.cancelUploadBtn.addEventListener('click', closeUploadModal);
+
+    el.uploadModalForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const uploadName = el.uploadNameInput.value.trim();
+      if (!uploadName) {
+        el.uploadError.style.display = 'block';
+        return;
+      }
+      if (!pendingUploadFile) {
+        closeUploadModal();
+        return;
+      }
+
+      const saveLocal = el.saveLocalCheckbox.checked;
+      const trackId = `upload_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const file = pendingUploadFile;
+
+      if (saveLocal) {
+        try {
+          await saveVideoBlob(trackId, file);
+        } catch (err) {
+          console.warn('Could not save video in IndexedDB:', err);
+        }
+      }
+
+      state.tracks.push({
+        id: trackId,
+        type: 'upload',
+        title: uploadName,
+        saveLocal,
+        fileName: file.name,
+        sessionFile: file
+      });
+
+      const newIdx = state.tracks.length - 1;
+      saveState();
+      renderQueue();
+      closeUploadModal();
+      await playIndex(newIdx, true);
     });
 
     // Init
