@@ -4,12 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#211B18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WAN SEA RADIO" />
   <title>WAN SEA RADIO</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/pLqNw3Yf/Untitled10-20261220173747.png" />
+  <link rel="apple-touch-icon" href="https://i.postimg.cc/pLqNw3Yf/Untitled10-20261220173747.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=add,arrow_back,check_circle,close,delete,graphic_eq,image,library_music,music_note,pause,play_arrow,queue_music,repeat,replay,settings,shuffle,skip_next,skip_previous,smart_display,upload_file,videocam,volume_off,volume_up" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=add,arrow_back,close,delete,graphic_eq,image,library_music,pause,play_arrow,queue_music,repeat,replay,settings,skip_next,skip_previous,smart_display,upload_file,volume_off,volume_up" />
 
   <style>
     :root {
@@ -26,7 +34,7 @@
       --muted: #A89890;
       --outline: #4B3B33;
       --danger: #FFB4AB;
-      --mini-tint: #6B231A;
+      --mini-tint: #6B2E14;
       --skyline-1: #0F0C0B;
       --skyline-2: #15110E;
       --skyline-3: #1A1512;
@@ -64,7 +72,7 @@
       font-family: 'Roboto', 'Segoe UI', system-ui, -apple-system, sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background 0.28s var(--ease-m3), color 0.28s var(--ease-m3);
+      transition: background 0.3s var(--ease-m3), color 0.3s var(--ease-m3);
     }
 
     .material-symbols-outlined {
@@ -76,7 +84,7 @@
       align-items: center;
       justify-content: center;
       user-select: none;
-      transition: transform 0.2s var(--ease-m3), color 0.2s var(--ease-m3), font-variation-settings 0.2s var(--ease-m3);
+      transition: transform 0.22s var(--ease-m3), color 0.22s var(--ease-m3), font-variation-settings 0.22s var(--ease-m3);
     }
     .icon-btn.active .material-symbols-outlined { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
 
@@ -121,7 +129,7 @@
 
     /* Main Container */
     .container { max-width: 760px; margin: 0 auto; padding: 18px 14px calc(150px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 16px; }
-    .card { background: var(--surface); border-radius: 24px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+    .card { background: var(--surface); border-radius: 24px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); transition: background 0.28s var(--ease-m3); }
     body[data-simple-mode="true"] .card {
       background: color-mix(in srgb, var(--surface) 80%, transparent);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
@@ -147,17 +155,17 @@
     .seek-overlay { position: relative; margin-top: -6px; height: 22px; display: flex; align-items: center; }
     .slider { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; background: transparent; outline: none; cursor: pointer; }
     .slider.volume-slider { background: var(--surface-high); }
-    .slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--primary); border: 2px solid var(--surface); cursor: pointer; transform: translateY(3px); }
+    .slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--primary); border: 2px solid var(--surface); cursor: pointer; transform: translateY(3px); transition: transform 0.18s var(--ease-m3); }
     .volume-slider::-webkit-slider-thumb { transform: translateY(0); }
     .time-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
 
     .controls-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
-    .main-controls { display: flex; align-items: center; gap: 6px; margin: 0 auto; }
-    .icon-btn { width: 44px; height: 44px; border-radius: 50%; border: none; background: transparent; color: var(--on-surface-variant); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.16s var(--ease-m3), background 0.2s var(--ease-m3); }
+    .main-controls { display: flex; align-items: center; gap: 8px; margin: 0 auto; }
+    .icon-btn { width: 44px; height: 44px; border-radius: 50%; border: none; background: transparent; color: var(--on-surface-variant); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.18s var(--ease-m3), background 0.2s var(--ease-m3); }
     .icon-btn:active { transform: scale(0.9); }
     .icon-btn:hover { background: var(--surface-high); color: var(--on-surface-heading); }
     .icon-btn.active { background: var(--primary-container); color: var(--primary); }
-    .play-btn { width: 58px; height: 58px; border-radius: 18px; border: none; background: var(--primary); color: var(--on-primary); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.18s var(--ease-m3); }
+    .play-btn { width: 58px; height: 58px; border-radius: 18px; border: none; background: var(--primary); color: var(--on-primary); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.2s var(--ease-m3); }
     .play-btn:active { transform: scale(0.92); }
     .play-btn .material-symbols-outlined { font-size: 32px; }
     .volume-wrap { display: flex; align-items: center; gap: 6px; width: 100%; justify-content: center; }
@@ -169,9 +177,9 @@
     .section-title { font-size: 17px; font-weight: 500; color: var(--on-surface-heading); }
 
     .form-grid { display: flex; flex-direction: column; gap: 10px; }
-    .input { width: 100%; background: var(--surface-low); border: 1px solid var(--outline); border-radius: 14px; padding: 13px 14px; color: var(--on-surface); font-size: 15px; font-family: inherit; outline: none; }
+    .input { width: 100%; background: var(--surface-low); border: 1px solid var(--outline); border-radius: 14px; padding: 13px 14px; color: var(--on-surface); font-size: 15px; font-family: inherit; outline: none; transition: border-color 0.2s var(--ease-m3); }
     .input:focus { border-color: var(--primary); }
-    .btn-filled { border: none; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-weight: 500; font-size: 14px; font-family: inherit; padding: 12px 20px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; min-height: 44px; transition: transform 0.16s var(--ease-m3); }
+    .btn-filled { border: none; border-radius: 999px; background: var(--primary); color: var(--on-primary); font-weight: 500; font-size: 14px; font-family: inherit; padding: 12px 20px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; min-height: 44px; transition: transform 0.18s var(--ease-m3); }
     .btn-filled:active { transform: scale(0.96); }
     .btn-tonal { border: 1px solid var(--outline); border-radius: 999px; background: var(--surface-high); color: var(--on-surface-heading); font-weight: 500; font-size: 13px; font-family: inherit; padding: 10px 16px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; min-height: 42px; }
     .btn-text { border: none; border-radius: 999px; background: transparent; color: var(--on-surface-variant); font-weight: 500; font-size: 14px; font-family: inherit; padding: 10px 16px; cursor: pointer; min-height: 42px; }
@@ -196,32 +204,15 @@
 
     /* Simple Mode Bottom Navigation + Floating Mini-Player */
     .simple-nav-wrap {
-      display: none;
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      z-index: 60;
-      flex-direction: column;
-      gap: 8px;
-      padding: 0 12px calc(10px + env(safe-area-inset-bottom));
-      pointer-events: none;
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      flex-direction: column; gap: 8px; padding: 0 12px calc(10px + env(safe-area-inset-bottom)); pointer-events: none;
     }
-
     .mini-player {
-      pointer-events: auto;
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 8px 12px 11px;
-      border-radius: 18px;
-      background: color-mix(in srgb, var(--mini-tint) 86%, transparent);
-      backdrop-filter: blur(16px) saturate(140%);
-      -webkit-backdrop-filter: blur(16px) saturate(140%);
-      border: 1px solid rgba(255,255,255,0.14);
-      box-shadow: 0 10px 28px rgba(0,0,0,0.42);
-      cursor: pointer;
-      overflow: hidden;
-      transition: transform 0.2s var(--ease-m3);
+      pointer-events: auto; position: relative; display: flex; align-items: center; gap: 12px; padding: 8px 12px 11px;
+      border-radius: 18px; background: color-mix(in srgb, var(--mini-tint) 86%, transparent);
+      backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 10px 28px rgba(0,0,0,0.42);
+      cursor: pointer; overflow: hidden; transition: transform 0.22s var(--ease-m3), background 0.3s var(--ease-m3);
     }
     .mini-player:active { transform: scale(0.985); }
     .mini-player__art { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: var(--surface-high); }
@@ -234,54 +225,32 @@
     .mini-player__fill { height: 100%; width: 0%; background: #FFFFFF; border-radius: 999px; transition: width 0.2s linear; }
 
     .simple-bottom-nav {
-      pointer-events: auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 6px;
-      border-radius: 22px;
-      background: color-mix(in srgb, var(--surface) 84%, transparent);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid color-mix(in srgb, var(--outline) 65%, transparent);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.34);
+      pointer-events: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 6px; border-radius: 22px;
+      background: color-mix(in srgb, var(--surface) 84%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid color-mix(in srgb, var(--outline) 65%, transparent); box-shadow: 0 8px 24px rgba(0,0,0,0.34);
     }
     .nav-action-btn {
-      height: 46px;
-      border: none;
-      border-radius: 16px;
-      background: transparent;
-      color: var(--on-surface-heading);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: background 0.2s var(--ease-m3), transform 0.16s var(--ease-m3);
+      height: 46px; border: none; border-radius: 16px; background: transparent; color: var(--on-surface-heading);
+      font-family: inherit; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px;
+      cursor: pointer; transition: background 0.2s var(--ease-m3), transform 0.16s var(--ease-m3);
     }
     .nav-action-btn:active { transform: scale(0.96); }
     .nav-action-btn.primary { background: var(--primary-container); color: var(--primary); }
 
-    /* Full-Screen Now Playing View */
-    .fullscreen-player {
-      position: fixed;
-      inset: 0;
-      z-index: 180;
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 18px 22px calc(28px + env(safe-area-inset-bottom));
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.28s var(--ease-m3), transform 0.28s var(--ease-m3);
+    /* Animated Full-Screen Overlays */
+    .fullscreen-player, .wizard-overlay, .setup-overlay {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      visibility: hidden; pointer-events: none; opacity: 0; transform: translateY(28px);
+      transition: opacity 0.3s var(--ease-m3), transform 0.34s var(--ease-m3), visibility 0.3s allow-discrete;
     }
-    .fullscreen-player.open { display: flex; opacity: 1; transform: translateY(0); }
+    .fullscreen-player { z-index: 180; justify-content: space-between; padding: 18px 22px calc(28px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+    .wizard-overlay { z-index: 190; padding: 18px 20px calc(26px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+    .setup-overlay { z-index: 200; justify-content: space-between; padding: 24px 24px calc(28px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 84%, transparent); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+
+    .fullscreen-player.open, .wizard-overlay.open, .setup-overlay.open {
+      visibility: visible; pointer-events: auto; opacity: 1; transform: translateY(0);
+    }
+
     .fs-top { display: flex; align-items: center; justify-content: space-between; }
     .fs-label { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--on-surface-variant); font-weight: 500; }
     .fs-body { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 460px; width: 100%; margin: 0 auto; gap: 18px; }
@@ -289,26 +258,10 @@
     .fs-title { font-size: 24px; font-weight: 700; color: var(--on-surface-heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .fs-sub { font-size: 14px; color: var(--on-surface-variant); margin-top: 2px; }
 
-    /* Full-Screen Multi-Step Create Wizard */
-    .wizard-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 190;
-      display: none;
-      flex-direction: column;
-      padding: 18px 20px calc(26px + env(safe-area-inset-bottom));
-      background: color-mix(in srgb, var(--bg) 86%, transparent);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.28s var(--ease-m3), transform 0.28s var(--ease-m3);
-    }
-    .wizard-overlay.open { display: flex; opacity: 1; transform: translateY(0); }
     .wizard-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-    .wizard-step-pane { display: none; flex: 1; flex-direction: column; justify-content: space-between; max-width: 520px; width: 100%; margin: 0 auto; animation: stepIn 0.26s var(--ease-m3); }
+    .wizard-step-pane { display: none; flex: 1; flex-direction: column; justify-content: space-between; max-width: 520px; width: 100%; margin: 0 auto; animation: stepIn 0.28s var(--ease-m3); }
     .wizard-step-pane.active { display: flex; }
-    @keyframes stepIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes stepIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
 
     .choice-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
     .choice-btn {
@@ -319,33 +272,25 @@
     }
     .choice-btn:active { transform: scale(0.98); }
     .choice-btn.selected { border-color: var(--primary); background: var(--primary-container); color: var(--primary); }
-
     .wizard-footer { display: flex; justify-content: space-between; gap: 10px; padding-top: 18px; }
 
-    /* Setup Overlay */
-    .setup-overlay {
-      position: fixed; inset: 0; z-index: 200; display: none; flex-direction: column; justify-content: space-between;
-      padding: 24px 24px calc(28px + env(safe-area-inset-bottom));
-      background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(18px);
-    }
-    .setup-overlay.open { display: flex; }
-    .setup-step { display: none; flex: 1; flex-direction: column; }
+    .setup-step { display: none; flex: 1; flex-direction: column; animation: stepIn 0.28s var(--ease-m3); }
     .setup-step.active { display: flex; }
     .welcome-hero { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-bottom: 12vh; max-width: 560px; }
     .welcome-title { font-size: clamp(36px, 8vw, 56px); font-weight: 700; color: var(--on-surface-heading); line-height: 1.08; }
     .welcome-sub { font-size: clamp(16px, 3.8vw, 20px); color: var(--on-surface-variant); margin-top: 14px; line-height: 1.45; }
     .setup-footer { display: flex; justify-content: flex-end; gap: 10px; padding-top: 14px; }
 
-    /* Native <dialog> */
+    /* Native <dialog> with @starting-style & allow-discrete */
     dialog.m3-dialog {
       margin: auto; width: min(440px, calc(100vw - 24px)); border: 1px solid var(--outline); border-radius: 28px; padding: 22px;
       background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(14px); color: var(--on-surface);
-      opacity: 0; transform: translateY(12px) scale(0.97);
-      transition: opacity 0.24s var(--ease-m3), transform 0.24s var(--ease-m3), overlay 0.24s allow-discrete, display 0.24s allow-discrete;
+      opacity: 0; transform: translateY(14px) scale(0.97);
+      transition: opacity 0.26s var(--ease-m3), transform 0.26s var(--ease-m3), overlay 0.26s allow-discrete, display 0.26s allow-discrete;
     }
     dialog.m3-dialog[open] { opacity: 1; transform: translateY(0) scale(1); }
-    @starting-style { dialog.m3-dialog[open] { opacity: 0; transform: translateY(12px) scale(0.97); } }
-    dialog.m3-dialog::backdrop { background: rgba(10,7,6,0); backdrop-filter: blur(0); transition: background 0.24s var(--ease-m3), backdrop-filter 0.24s var(--ease-m3), overlay 0.24s allow-discrete, display 0.24s allow-discrete; }
+    @starting-style { dialog.m3-dialog[open] { opacity: 0; transform: translateY(14px) scale(0.97); } }
+    dialog.m3-dialog::backdrop { background: rgba(10,7,6,0); backdrop-filter: blur(0); transition: background 0.26s var(--ease-m3), backdrop-filter 0.26s var(--ease-m3), overlay 0.26s allow-discrete, display 0.26s allow-discrete; }
     dialog.m3-dialog[open]::backdrop { background: rgba(10,7,6,0.72); backdrop-filter: blur(4px); }
     @starting-style { dialog.m3-dialog[open]::backdrop { background: rgba(10,7,6,0); backdrop-filter: blur(0); } }
     dialog.m3-dialog h3 { font-size: 18px; font-weight: 500; color: var(--on-surface-heading); margin-bottom: 10px; line-height: 1.38; }
@@ -353,9 +298,20 @@
     dialog.m3-dialog menu { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
 
     /* Modals */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(10,7,6,0.72); backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center; padding: 12px; z-index: 150; }
-    .modal-backdrop.open { display: flex; }
-    .modal-card { width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(14px); border-radius: 28px; border: 1px solid var(--outline); }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(10,7,6,0.72); backdrop-filter: blur(4px);
+      display: flex; align-items: flex-end; justify-content: center; padding: 12px; z-index: 150;
+      visibility: hidden; pointer-events: none; opacity: 0;
+      transition: opacity 0.26s var(--ease-m3), visibility 0.26s allow-discrete;
+    }
+    .modal-backdrop.open { visibility: visible; pointer-events: auto; opacity: 1; }
+    .modal-card {
+      width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+      background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(14px);
+      border-radius: 28px; border: 1px solid var(--outline); transform: translateY(20px);
+      transition: transform 0.28s var(--ease-m3);
+    }
+    .modal-backdrop.open .modal-card { transform: translateY(0); }
     .modal-banner { width: 100%; max-height: 180px; object-fit: cover; display: block; }
     .modal-body { padding: 20px; }
     .modal-title { font-size: 18px; font-weight: 500; color: var(--on-surface-heading); margin-bottom: 14px; }
@@ -444,7 +400,6 @@
       </div>
       <div class="controls-row">
         <div class="main-controls">
-          <button class="icon-btn" id="shuffle-btn" title="Shuffle"><span class="material-symbols-outlined">shuffle</span></button>
           <button class="icon-btn" id="prev-btn" title="Previous"><span class="material-symbols-outlined">skip_previous</span></button>
           <button class="play-btn" id="play-btn" title="Play / Pause / Restart"><span class="material-symbols-outlined" id="play-icon">play_arrow</span></button>
           <button class="icon-btn" id="next-btn" title="Next"><span class="material-symbols-outlined">skip_next</span></button>
@@ -546,7 +501,6 @@
       </div>
       <div class="controls-row" style="margin-top:4px;">
         <div class="main-controls">
-          <button class="icon-btn" id="fs-shuffle-btn" title="Shuffle"><span class="material-symbols-outlined">shuffle</span></button>
           <button class="icon-btn" id="fs-prev-btn" title="Previous"><span class="material-symbols-outlined">skip_previous</span></button>
           <button class="play-btn" id="fs-play-btn" title="Play / Pause / Restart"><span class="material-symbols-outlined" id="fs-play-icon">play_arrow</span></button>
           <button class="icon-btn" id="fs-next-btn" title="Next"><span class="material-symbols-outlined">skip_next</span></button>
@@ -565,7 +519,6 @@
       <button type="button" class="icon-btn" id="wizard-close-btn" title="Close"><span class="material-symbols-outlined">close</span></button>
     </div>
 
-    <!-- Step 1: Name -->
     <div class="wizard-step-pane active" data-step="1">
       <div>
         <h2 class="welcome-title" style="font-size:30px;">What is the music name?</h2>
@@ -573,25 +526,15 @@
         <input type="text" id="wizard-name-input" class="input" style="margin-top:18px;" placeholder="Enter music name" />
         <div class="error-msg" id="wizard-name-error">Please enter a music name.</div>
       </div>
-      <div class="wizard-footer">
-        <div></div>
-        <button type="button" class="btn-filled" id="wizard-next-1">Next</button>
-      </div>
+      <div class="wizard-footer"><div></div><button type="button" class="btn-filled" id="wizard-next-1">Next</button></div>
     </div>
 
-    <!-- Step 2: Source Choice -->
     <div class="wizard-step-pane" data-step="2">
       <div>
         <h2 class="welcome-title" style="font-size:30px;">YouTube or uploaded video?</h2>
         <div class="choice-grid">
-          <button type="button" class="choice-btn" id="choice-yt">
-            <span class="material-symbols-outlined">smart_display</span>
-            YouTube video
-          </button>
-          <button type="button" class="choice-btn" id="choice-upload">
-            <span class="material-symbols-outlined">upload_file</span>
-            Uploaded music video
-          </button>
+          <button type="button" class="choice-btn" id="choice-yt"><span class="material-symbols-outlined">smart_display</span>YouTube video</button>
+          <button type="button" class="choice-btn" id="choice-upload"><span class="material-symbols-outlined">upload_file</span>Uploaded music video</button>
         </div>
         <div class="error-msg" id="wizard-source-error">Select one option to continue.</div>
       </div>
@@ -601,14 +544,12 @@
       </div>
     </div>
 
-    <!-- Step 3A: YouTube Link + Optional Thumbnail -->
     <div class="wizard-step-pane" data-step="3yt">
       <div>
         <h2 class="welcome-title" style="font-size:28px;">YouTube link &amp; cover</h2>
         <label class="field-label" style="margin-top:16px;">YouTube URL or 11-char ID</label>
         <input type="text" id="wizard-yt-url" class="input" placeholder="https://youtu.be/..." />
         <div class="error-msg" id="wizard-yt-error">Please enter a valid YouTube link or video ID.</div>
-
         <div style="margin-top:16px;">
           <label class="field-label">Special thumbnail (optional)</label>
           <button type="button" class="btn-tonal" id="wizard-pick-yt-thumb"><span class="material-symbols-outlined">image</span>Choose thumbnail</button>
@@ -621,7 +562,6 @@
       </div>
     </div>
 
-    <!-- Step 4A: YouTube Replacements & Confirm -->
     <div class="wizard-step-pane" data-step="4yt">
       <div>
         <h2 class="welcome-title" style="font-size:28px;">YouTube replacements</h2>
@@ -637,7 +577,6 @@
       </div>
     </div>
 
-    <!-- Step 3B: Upload Video + Thumbnail -->
     <div class="wizard-step-pane" data-step="3up">
       <div>
         <h2 class="welcome-title" style="font-size:28px;">Upload video &amp; thumbnail</h2>
@@ -659,7 +598,6 @@
       </div>
     </div>
 
-    <!-- Step 4B: Upload Confirm -->
     <div class="wizard-step-pane" data-step="4up">
       <div>
         <h2 class="welcome-title" style="font-size:28px;">Ready to upload</h2>
@@ -690,10 +628,7 @@
         <h2 class="welcome-title" style="font-size:clamp(28px,6.5vw,40px);">personalize your simple media player</h2>
         <div style="margin-top:18px;">
           <label for="setup-theme-select" class="field-label">Mode</label>
-          <select id="setup-theme-select" class="input">
-            <option value="dark">Dark Mode</option>
-            <option value="light">Light Mode</option>
-          </select>
+          <select id="setup-theme-select" class="input"><option value="dark">Dark Mode</option><option value="light">Light Mode</option></select>
         </div>
         <div style="margin-top:14px;">
           <label class="field-label">Accent colors</label>
@@ -715,20 +650,14 @@
   <dialog class="m3-dialog" id="simple-warning-dialog">
     <form method="dialog">
       <h3>Simple Mode is mainly for mobile users and devices, however you could still technically use simple mode on desktop, but it's way more simple with way less technical stuff :/</h3>
-      <menu>
-        <button type="submit" value="cancel" class="btn-text">Cancel</button>
-        <button type="submit" value="enable" class="btn-filled">Enable Simple Mode</button>
-      </menu>
+      <menu><button type="submit" value="cancel" class="btn-text">Cancel</button><button type="submit" value="enable" class="btn-filled">Enable Simple Mode</button></menu>
     </form>
   </dialog>
 
   <dialog class="m3-dialog" id="revert-dialog">
     <form method="dialog">
       <h3>Simple Mode is mainly for mobile users and devices, however you could still technically use simple mode on desktop, but it's way more simple with way less technical stuff :/. Going back exits Simple Mode, and you'll have to re-enable the setting to restart the setup.</h3>
-      <menu>
-        <button type="submit" value="cancel" class="btn-text">Cancel</button>
-        <button type="submit" value="proceed" class="btn-filled">Proceed</button>
-      </menu>
+      <menu><button type="submit" value="cancel" class="btn-text">Cancel</button><button type="submit" value="proceed" class="btn-filled">Proceed</button></menu>
     </form>
   </dialog>
 
@@ -736,13 +665,8 @@
     <form method="dialog">
       <h3>A warning about ads for youtube only</h3>
       <p>This is a simple reminder that you will get advertisements before or during your music, there's no fix for this right now only to have your own music and that's the only fix.</p>
-      <label class="checkbox-row">
-        <input type="checkbox" id="yt-remind-every-time" checked />
-        <span>remind me every time before I upload a YouTube music video</span>
-      </label>
-      <menu>
-        <button type="submit" value="confirm" class="btn-filled">I understand and upload video</button>
-      </menu>
+      <label class="checkbox-row"><input type="checkbox" id="yt-remind-every-time" checked /><span>remind me every time before I upload a YouTube music video</span></label>
+      <menu><button type="submit" value="confirm" class="btn-filled">I understand and upload video</button></menu>
     </form>
   </dialog>
 
@@ -763,14 +687,8 @@
             <div class="helper-text">Recommended size: <strong>512 × 512 px</strong>.</div>
             <div class="helper-text" id="thumb-file-meta"></div>
           </div>
-          <label class="checkbox-row" id="save-local-checkbox-wrap">
-            <input type="checkbox" id="save-local-checkbox" checked />
-            <span>Save this uploaded video using local storage.</span>
-          </label>
-          <div class="modal-actions">
-            <button type="button" class="btn-text" id="cancel-upload-btn">Cancel</button>
-            <button type="submit" class="btn-filled">Save</button>
-          </div>
+          <label class="checkbox-row" id="save-local-checkbox-wrap"><input type="checkbox" id="save-local-checkbox" checked /><span>Save this uploaded video using local storage.</span></label>
+          <div class="modal-actions"><button type="button" class="btn-text" id="cancel-upload-btn">Cancel</button><button type="submit" class="btn-filled">Save</button></div>
         </form>
       </div>
     </div>
@@ -781,19 +699,12 @@
     <div class="modal-card">
       <div class="modal-body">
         <div class="section-header" style="margin-bottom:16px;">
-          <div class="section-left">
-            <div class="section-icon"><span class="material-symbols-outlined">settings</span></div>
-            <div class="section-title">Settings</div>
-          </div>
+          <div class="section-left"><div class="section-icon"><span class="material-symbols-outlined">settings</span></div><div class="section-title">Settings</div></div>
           <button type="button" class="icon-btn" id="close-settings-btn"><span class="material-symbols-outlined">close</span></button>
         </div>
         <div class="setting-row">
           <div><div class="setting-title">Simple Mode</div><div class="setting-desc">Switch to the mobile-first Simple Radio experience with a quick setup.</div></div>
           <label class="switch"><input type="checkbox" id="simple-mode-toggle" /><span class="switch-slider"></span></label>
-        </div>
-        <div class="setting-row">
-          <div><div class="setting-title">AutoReplay</div><div class="setting-desc">Show a restart button when a track finishes.</div></div>
-          <label class="switch"><input type="checkbox" id="autoreplay-toggle" /><span class="switch-slider"></span></label>
         </div>
         <div class="setting-row">
           <div><div class="setting-title">Save absolutely everything including YouTube links with local storage</div><div class="setting-desc">Saves YouTube links and uploads in local storage.</div></div>
@@ -819,15 +730,14 @@
 
   <script>
     const FALLBACK_THUMB = 'https://i.postimg.cc/6Q6TBLNj/Untitled5-20261220123345.png';
-    const STORAGE_KEY = 'wan_sea_radio_data_v6';
+    const STORAGE_KEY = 'wan_sea_radio_data_v7';
     const DB_NAME = 'wan_sea_radio_media_db';
     const DB_STORE = 'media';
 
     const state = {
       tracks: [], currentIndex: -1, isPlaying: false, endedNeedsRestart: false, activeSource: null,
-      shuffle: false, repeat: false, volume: 80, muted: false, autoReplay: false,
-      saveEverything: false, skipYouTubeAdWarning: false, simpleMode: false, simpleModeSetupComplete: false,
-      accent: 'orange', theme: 'dark'
+      repeat: false, volume: 80, muted: false, saveEverything: false, skipYouTubeAdWarning: false,
+      simpleMode: false, simpleModeSetupComplete: false, accent: 'orange', theme: 'dark'
     };
 
     const wizard = { name: '', source: null, ytUrl: '', ytId: null, ytThumb: null, videoFile: null, thumbFile: null, step: '1' };
@@ -842,153 +752,71 @@
     const wizardYtThumbInput = document.getElementById('wizard-yt-thumb-input');
 
     const el = {
-      playerCard: document.getElementById('player-card'),
-      status: document.getElementById('player-status'),
-      title: document.getElementById('current-title'),
-      sub: document.getElementById('current-sub'),
-      cover: document.getElementById('cover-art'),
-      miniPlayer: document.getElementById('mini-player'),
-      miniArt: document.getElementById('mini-art'),
-      miniTitle: document.getElementById('mini-title'),
-      miniSub: document.getElementById('mini-sub'),
-      miniPlayBtn: document.getElementById('mini-play-btn'),
-      miniPlayIcon: document.getElementById('mini-play-icon'),
-      miniProgressFill: document.getElementById('mini-progress-fill'),
-      fsPlayer: document.getElementById('fullscreen-player'),
-      fsCloseBtn: document.getElementById('fs-close-btn'),
-      fsCover: document.getElementById('fs-cover'),
-      fsTitle: document.getElementById('fs-title'),
-      fsSub: document.getElementById('fs-sub'),
-      fsProgressFill: document.getElementById('fs-progress-fill'),
-      fsSeekBar: document.getElementById('fs-seek-bar'),
-      fsCurrentTime: document.getElementById('fs-current-time'),
-      fsTotalTime: document.getElementById('fs-total-time'),
-      fsPlayBtn: document.getElementById('fs-play-btn'),
-      fsPlayIcon: document.getElementById('fs-play-icon'),
-      fsPrevBtn: document.getElementById('fs-prev-btn'),
-      fsNextBtn: document.getElementById('fs-next-btn'),
-      fsShuffleBtn: document.getElementById('fs-shuffle-btn'),
-      fsRepeatBtn: document.getElementById('fs-repeat-btn'),
-      navCreateBtn: document.getElementById('nav-create-btn'),
-      navSettingsBtn: document.getElementById('nav-settings-btn'),
-      wizardOverlay: document.getElementById('create-wizard'),
-      wizardStepLabel: document.getElementById('wizard-step-label'),
-      wizardBackBtn: document.getElementById('wizard-back-btn'),
-      wizardCloseBtn: document.getElementById('wizard-close-btn'),
-      wizardNameInput: document.getElementById('wizard-name-input'),
-      wizardNameError: document.getElementById('wizard-name-error'),
-      wizardNext1: document.getElementById('wizard-next-1'),
-      choiceYt: document.getElementById('choice-yt'),
-      choiceUpload: document.getElementById('choice-upload'),
-      wizardSourceError: document.getElementById('wizard-source-error'),
-      wizardPrev2: document.getElementById('wizard-prev-2'),
-      wizardNext2: document.getElementById('wizard-next-2'),
-      wizardYtUrl: document.getElementById('wizard-yt-url'),
-      wizardYtError: document.getElementById('wizard-yt-error'),
-      wizardPickYtThumb: document.getElementById('wizard-pick-yt-thumb'),
-      wizardYtThumbMeta: document.getElementById('wizard-yt-thumb-meta'),
-      wizardPrev3yt: document.getElementById('wizard-prev-3yt'),
-      wizardNext3yt: document.getElementById('wizard-next-3yt'),
-      wizardYtSummaryTitle: document.getElementById('wizard-yt-summary-title'),
-      wizardYtSummaryUrl: document.getElementById('wizard-yt-summary-url'),
-      wizardPrev4yt: document.getElementById('wizard-prev-4yt'),
-      wizardFinishYt: document.getElementById('wizard-finish-yt'),
-      wizardPickVideo: document.getElementById('wizard-pick-video'),
-      wizardVideoMeta: document.getElementById('wizard-video-meta'),
-      wizardVideoError: document.getElementById('wizard-video-error'),
-      wizardPickThumb: document.getElementById('wizard-pick-thumb'),
-      wizardThumbMeta: document.getElementById('wizard-thumb-meta'),
-      wizardPrev3up: document.getElementById('wizard-prev-3up'),
-      wizardNext3up: document.getElementById('wizard-next-3up'),
-      wizardUpSummaryTitle: document.getElementById('wizard-up-summary-title'),
-      wizardUpSummaryFile: document.getElementById('wizard-up-summary-file'),
-      wizardPrev4up: document.getElementById('wizard-prev-4up'),
-      wizardFinishUp: document.getElementById('wizard-finish-up'),
-      autoProgressFill: document.getElementById('auto-progress-fill'),
-      seekBar: document.getElementById('seek-bar'),
-      currentTime: document.getElementById('current-time'),
-      totalTime: document.getElementById('total-time'),
-      playBtn: document.getElementById('play-btn'),
-      playIcon: document.getElementById('play-icon'),
-      prevBtn: document.getElementById('prev-btn'),
-      nextBtn: document.getElementById('next-btn'),
-      shuffleBtn: document.getElementById('shuffle-btn'),
-      repeatBtn: document.getElementById('repeat-btn'),
-      muteBtn: document.getElementById('mute-btn'),
-      volumeIcon: document.getElementById('volume-icon'),
-      volumeBar: document.getElementById('volume-bar'),
-      addForm: document.getElementById('add-form'),
-      urlInput: document.getElementById('yt-url-input'),
-      titleInput: document.getElementById('yt-title-input'),
-      formError: document.getElementById('form-error'),
-      openUploadBtn: document.getElementById('open-upload-btn'),
-      uploadModal: document.getElementById('upload-modal'),
-      uploadModalForm: document.getElementById('upload-modal-form'),
-      uploadNameInput: document.getElementById('upload-name-input'),
-      uploadFileMeta: document.getElementById('upload-file-meta'),
-      pickThumbBtn: document.getElementById('pick-thumb-btn'),
-      thumbFileMeta: document.getElementById('thumb-file-meta'),
-      uploadError: document.getElementById('upload-error'),
-      saveLocalWrap: document.getElementById('save-local-checkbox-wrap'),
-      saveLocalCheckbox: document.getElementById('save-local-checkbox'),
-      cancelUploadBtn: document.getElementById('cancel-upload-btn'),
-      queueList: document.getElementById('queue-list'),
-      simpleQueueList: document.getElementById('simple-queue-list'),
-      openSettingsBtn: document.getElementById('open-settings-btn'),
-      settingsModal: document.getElementById('settings-modal'),
-      closeSettingsBtn: document.getElementById('close-settings-btn'),
-      doneSettingsBtn: document.getElementById('done-settings-btn'),
-      simpleModeToggle: document.getElementById('simple-mode-toggle'),
-      autoReplayToggle: document.getElementById('autoreplay-toggle'),
-      saveEverythingToggle: document.getElementById('save-everything-toggle'),
-      swatchGrid: document.getElementById('swatch-grid'),
-      simpleWarningDialog: document.getElementById('simple-warning-dialog'),
-      revertDialog: document.getElementById('revert-dialog'),
-      ytAdDialog: document.getElementById('yt-ad-warning-dialog'),
-      ytRemindCheckbox: document.getElementById('yt-remind-every-time'),
-      revertDesignBtn: document.getElementById('revert-design-btn'),
-      simpleSetupOverlay: document.getElementById('simple-setup-overlay'),
-      setupStep1: document.getElementById('setup-step-1'),
-      setupStep2: document.getElementById('setup-step-2'),
-      setupNext1: document.getElementById('setup-next-1'),
-      setupNext2: document.getElementById('setup-next-2'),
-      setupThemeSelect: document.getElementById('setup-theme-select'),
-      setupSwatchGrid: document.getElementById('setup-swatch-grid')
+      playerCard: document.getElementById('player-card'), status: document.getElementById('player-status'),
+      title: document.getElementById('current-title'), sub: document.getElementById('current-sub'), cover: document.getElementById('cover-art'),
+      miniPlayer: document.getElementById('mini-player'), miniArt: document.getElementById('mini-art'), miniTitle: document.getElementById('mini-title'),
+      miniSub: document.getElementById('mini-sub'), miniPlayBtn: document.getElementById('mini-play-btn'), miniPlayIcon: document.getElementById('mini-play-icon'),
+      miniProgressFill: document.getElementById('mini-progress-fill'), fsPlayer: document.getElementById('fullscreen-player'), fsCloseBtn: document.getElementById('fs-close-btn'),
+      fsCover: document.getElementById('fs-cover'), fsTitle: document.getElementById('fs-title'), fsSub: document.getElementById('fs-sub'),
+      fsProgressFill: document.getElementById('fs-progress-fill'), fsSeekBar: document.getElementById('fs-seek-bar'), fsCurrentTime: document.getElementById('fs-current-time'),
+      fsTotalTime: document.getElementById('fs-total-time'), fsPlayBtn: document.getElementById('fs-play-btn'), fsPlayIcon: document.getElementById('fs-play-icon'),
+      fsPrevBtn: document.getElementById('fs-prev-btn'), fsNextBtn: document.getElementById('fs-next-btn'), fsRepeatBtn: document.getElementById('fs-repeat-btn'),
+      navCreateBtn: document.getElementById('nav-create-btn'), navSettingsBtn: document.getElementById('nav-settings-btn'),
+      wizardOverlay: document.getElementById('create-wizard'), wizardStepLabel: document.getElementById('wizard-step-label'), wizardBackBtn: document.getElementById('wizard-back-btn'),
+      wizardCloseBtn: document.getElementById('wizard-close-btn'), wizardNameInput: document.getElementById('wizard-name-input'), wizardNameError: document.getElementById('wizard-name-error'),
+      wizardNext1: document.getElementById('wizard-next-1'), choiceYt: document.getElementById('choice-yt'), choiceUpload: document.getElementById('choice-upload'),
+      wizardSourceError: document.getElementById('wizard-source-error'), wizardPrev2: document.getElementById('wizard-prev-2'), wizardNext2: document.getElementById('wizard-next-2'),
+      wizardYtUrl: document.getElementById('wizard-yt-url'), wizardYtError: document.getElementById('wizard-yt-error'), wizardPickYtThumb: document.getElementById('wizard-pick-yt-thumb'),
+      wizardYtThumbMeta: document.getElementById('wizard-yt-thumb-meta'), wizardPrev3yt: document.getElementById('wizard-prev-3yt'), wizardNext3yt: document.getElementById('wizard-next-3yt'),
+      wizardYtSummaryTitle: document.getElementById('wizard-yt-summary-title'), wizardYtSummaryUrl: document.getElementById('wizard-yt-summary-url'), wizardPrev4yt: document.getElementById('wizard-prev-4yt'),
+      wizardFinishYt: document.getElementById('wizard-finish-yt'), wizardPickVideo: document.getElementById('wizard-pick-video'), wizardVideoMeta: document.getElementById('wizard-video-meta'),
+      wizardVideoError: document.getElementById('wizard-video-error'), wizardPickThumb: document.getElementById('wizard-pick-thumb'), wizardThumbMeta: document.getElementById('wizard-thumb-meta'),
+      wizardPrev3up: document.getElementById('wizard-prev-3up'), wizardNext3up: document.getElementById('wizard-next-3up'), wizardUpSummaryTitle: document.getElementById('wizard-up-summary-title'),
+      wizardUpSummaryFile: document.getElementById('wizard-up-summary-file'), wizardPrev4up: document.getElementById('wizard-prev-4up'), wizardFinishUp: document.getElementById('wizard-finish-up'),
+      autoProgressFill: document.getElementById('auto-progress-fill'), seekBar: document.getElementById('seek-bar'), currentTime: document.getElementById('current-time'),
+      totalTime: document.getElementById('total-time'), playBtn: document.getElementById('play-btn'), playIcon: document.getElementById('play-icon'),
+      prevBtn: document.getElementById('prev-btn'), nextBtn: document.getElementById('next-btn'), repeatBtn: document.getElementById('repeat-btn'),
+      muteBtn: document.getElementById('mute-btn'), volumeIcon: document.getElementById('volume-icon'), volumeBar: document.getElementById('volume-bar'),
+      addForm: document.getElementById('add-form'), urlInput: document.getElementById('yt-url-input'), titleInput: document.getElementById('yt-title-input'),
+      formError: document.getElementById('form-error'), openUploadBtn: document.getElementById('open-upload-btn'), uploadModal: document.getElementById('upload-modal'),
+      uploadModalForm: document.getElementById('upload-modal-form'), uploadNameInput: document.getElementById('upload-name-input'), uploadFileMeta: document.getElementById('upload-file-meta'),
+      pickThumbBtn: document.getElementById('pick-thumb-btn'), thumbFileMeta: document.getElementById('thumb-file-meta'), uploadError: document.getElementById('upload-error'),
+      saveLocalWrap: document.getElementById('save-local-checkbox-wrap'), saveLocalCheckbox: document.getElementById('save-local-checkbox'), cancelUploadBtn: document.getElementById('cancel-upload-btn'),
+      queueList: document.getElementById('queue-list'), simpleQueueList: document.getElementById('simple-queue-list'), openSettingsBtn: document.getElementById('open-settings-btn'),
+      settingsModal: document.getElementById('settings-modal'), closeSettingsBtn: document.getElementById('close-settings-btn'), doneSettingsBtn: document.getElementById('done-settings-btn'),
+      simpleModeToggle: document.getElementById('simple-mode-toggle'), saveEverythingToggle: document.getElementById('save-everything-toggle'), swatchGrid: document.getElementById('swatch-grid'),
+      simpleWarningDialog: document.getElementById('simple-warning-dialog'), revertDialog: document.getElementById('revert-dialog'), ytAdDialog: document.getElementById('yt-ad-warning-dialog'),
+      ytRemindCheckbox: document.getElementById('yt-remind-every-time'), revertDesignBtn: document.getElementById('revert-design-btn'), simpleSetupOverlay: document.getElementById('simple-setup-overlay'),
+      setupStep1: document.getElementById('setup-step-1'), setupStep2: document.getElementById('setup-step-2'), setupNext1: document.getElementById('setup-next-1'),
+      setupNext2: document.getElementById('setup-next-2'), setupThemeSelect: document.getElementById('setup-theme-select'), setupSwatchGrid: document.getElementById('setup-swatch-grid')
     };
 
     function openDB() {
       return new Promise((resolve, reject) => {
         const req = indexedDB.open(DB_NAME, 1);
         req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(DB_STORE)) req.result.createObjectStore(DB_STORE, { keyPath: 'id' }); };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
+        req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error);
       });
     }
     async function saveMediaRecord(id, videoBlob, thumbBlob) {
       const db = await openDB();
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(DB_STORE, 'readwrite');
-        tx.objectStore(DB_STORE).put({ id, videoBlob, thumbBlob });
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
+        const tx = db.transaction(DB_STORE, 'readwrite'); tx.objectStore(DB_STORE).put({ id, videoBlob, thumbBlob });
+        tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error);
       });
     }
     async function getMediaRecord(id) {
       const db = await openDB();
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(DB_STORE, 'readonly');
-        const req = tx.objectStore(DB_STORE).get(id);
-        req.onsuccess = () => resolve(req.result || null);
-        req.onerror = () => reject(req.error);
+        const tx = db.transaction(DB_STORE, 'readonly'); const req = tx.objectStore(DB_STORE).get(id);
+        req.onsuccess = () => resolve(req.result || null); req.onerror = () => reject(req.error);
       });
     }
     async function deleteMediaRecord(id) {
       const db = await openDB();
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(DB_STORE, 'readwrite');
-        tx.objectStore(DB_STORE).delete(id);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
+        const tx = db.transaction(DB_STORE, 'readwrite'); tx.objectStore(DB_STORE).delete(id);
+        tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error);
       });
     }
 
@@ -997,17 +825,10 @@
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
         if (!saved) return;
         Object.assign(state, {
-          autoReplay: Boolean(saved.autoReplay),
-          saveEverything: Boolean(saved.saveEverything),
-          skipYouTubeAdWarning: Boolean(saved.skipYouTubeAdWarning),
-          simpleMode: Boolean(saved.simpleMode),
-          simpleModeSetupComplete: Boolean(saved.simpleModeSetupComplete),
-          accent: saved.accent || 'orange',
-          theme: saved.theme || 'dark',
-          shuffle: Boolean(saved.shuffle),
-          repeat: Boolean(saved.repeat),
-          volume: typeof saved.volume === 'number' ? saved.volume : 80,
-          tracks: Array.isArray(saved.tracks) ? saved.tracks : [],
+          saveEverything: Boolean(saved.saveEverything), skipYouTubeAdWarning: Boolean(saved.skipYouTubeAdWarning),
+          simpleMode: Boolean(saved.simpleMode), simpleModeSetupComplete: Boolean(saved.simpleModeSetupComplete),
+          accent: saved.accent || 'orange', theme: saved.theme || 'dark', repeat: Boolean(saved.repeat),
+          volume: typeof saved.volume === 'number' ? saved.volume : 80, tracks: Array.isArray(saved.tracks) ? saved.tracks : [],
           currentIndex: typeof saved.currentIndex === 'number' ? saved.currentIndex : -1
         });
       } catch (_) {}
@@ -1016,30 +837,22 @@
     function saveState() {
       const tracksToPersist = state.tracks.filter(t => t.type === 'upload' ? t.saveLocal : (state.saveEverything || state.simpleMode));
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        autoReplay: state.autoReplay, saveEverything: state.saveEverything, skipYouTubeAdWarning: state.skipYouTubeAdWarning,
+        saveEverything: state.saveEverything, skipYouTubeAdWarning: state.skipYouTubeAdWarning,
         simpleMode: state.simpleMode, simpleModeSetupComplete: state.simpleModeSetupComplete, accent: state.accent, theme: state.theme,
-        shuffle: state.shuffle, repeat: state.repeat, volume: state.volume, currentIndex: state.currentIndex,
+        repeat: state.repeat, volume: state.volume, currentIndex: state.currentIndex,
         tracks: tracksToPersist.map(t => ({ id: t.id, type: t.type, title: t.title, saveLocal: Boolean(t.saveLocal), fileName: t.fileName || null, hasThumb: Boolean(t.hasThumb) }))
       }));
     }
 
     function applyAppearance() {
-      document.body.dataset.accent = state.accent;
-      document.body.dataset.theme = state.theme;
-      document.body.dataset.simpleMode = String(state.simpleMode);
-      document.body.dataset.simpleReady = String(state.simpleMode && state.simpleModeSetupComplete);
-      el.simpleModeToggle.checked = state.simpleMode;
-      el.autoReplayToggle.checked = state.autoReplay;
-      el.saveEverythingToggle.checked = state.saveEverything;
-      el.saveLocalWrap.style.display = (state.saveEverything || state.simpleMode) ? 'none' : 'flex';
-      el.setupThemeSelect.value = state.theme;
-      document.querySelectorAll('#swatch-grid .swatch-btn').forEach(btn => {
-        btn.classList.toggle('active', (btn.dataset.mode === 'accent' && btn.dataset.value === state.accent) || (btn.dataset.mode === 'theme' && btn.dataset.value === state.theme));
-      });
+      document.body.dataset.accent = state.accent; document.body.dataset.theme = state.theme;
+      document.body.dataset.simpleMode = String(state.simpleMode); document.body.dataset.simpleReady = String(state.simpleMode && state.simpleModeSetupComplete);
+      el.simpleModeToggle.checked = state.simpleMode; el.saveEverythingToggle.checked = state.saveEverything;
+      el.saveLocalWrap.style.display = (state.saveEverything || state.simpleMode) ? 'none' : 'flex'; el.setupThemeSelect.value = state.theme;
+      document.querySelectorAll('#swatch-grid .swatch-btn').forEach(btn => btn.classList.toggle('active', (btn.dataset.mode === 'accent' && btn.dataset.value === state.accent) || (btn.dataset.mode === 'theme' && btn.dataset.value === state.theme)));
       document.querySelectorAll('#setup-swatch-grid .swatch-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.accent === state.accent));
-      if (state.simpleMode && !state.simpleModeSetupComplete) {
-        el.setupStep1.classList.add('active'); el.setupStep2.classList.remove('active'); el.simpleSetupOverlay.classList.add('open');
-      } else el.simpleSetupOverlay.classList.remove('open');
+      if (state.simpleMode && !state.simpleModeSetupComplete) { el.setupStep1.classList.add('active'); el.setupStep2.classList.remove('active'); el.simpleSetupOverlay.classList.add('open'); }
+      else el.simpleSetupOverlay.classList.remove('open');
     }
 
     function extractVideoId(input) {
@@ -1048,97 +861,61 @@
       try {
         const url = new URL(trimmed);
         if (url.hostname.includes('youtu.be')) { const id = url.pathname.replace('/', '').slice(0, 11); return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null; }
-        const v = url.searchParams.get('v');
-        if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
-        const m = url.pathname.match(/\/(?:embed|shorts|live)\/([a-zA-Z0-9_-]{11})/);
-        if (m) return m[1];
+        const v = url.searchParams.get('v'); if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
+        const m = url.pathname.match(/\/(?:embed|shorts|live)\/([a-zA-Z0-9_-]{11})/); if (m) return m[1];
       } catch (_) {}
       return null;
     }
 
-    function formatTime(sec) {
-      if (!Number.isFinite(sec) || sec < 0) return '0:00';
-      const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
-      return `${m}:${s < 10 ? '0' : ''}${s}`;
-    }
-
-    function setProgressVisual(ratio) {
-      const pct = Math.max(0, Math.min(100, (ratio || 0) * 100));
-      el.autoProgressFill.style.width = `${pct}%`;
-      el.miniProgressFill.style.width = `${pct}%`;
-      el.fsProgressFill.style.width = `${pct}%`;
-      if (!isSeeking) { el.seekBar.value = pct; el.fsSeekBar.value = pct; }
-    }
+    function formatTime(sec) { if (!Number.isFinite(sec) || sec < 0) return '0:00'; const m = Math.floor(sec / 60), s = Math.floor(sec % 60); return `${m}:${s < 10 ? '0' : ''}${s}`; }
+    function setProgressVisual(ratio) { const pct = Math.max(0, Math.min(100, (ratio || 0) * 100)); el.autoProgressFill.style.width = el.miniProgressFill.style.width = el.fsProgressFill.style.width = `${pct}%`; if (!isSeeking) el.seekBar.value = el.fsSeekBar.value = pct; }
 
     function updateToggleUI() {
       const iconName = (state.endedNeedsRestart && !state.isPlaying) ? 'replay' : (state.isPlaying ? 'pause' : 'play_arrow');
       el.playIcon.textContent = el.miniPlayIcon.textContent = el.fsPlayIcon.textContent = iconName;
-      el.shuffleBtn.classList.toggle('active', state.shuffle); el.fsShuffleBtn.classList.toggle('active', state.shuffle);
       el.repeatBtn.classList.toggle('active', state.repeat); el.fsRepeatBtn.classList.toggle('active', state.repeat);
-      const volVal = state.muted ? 0 : state.volume;
-      el.volumeBar.value = volVal;
+      const volVal = state.muted ? 0 : state.volume; el.volumeBar.value = volVal;
       el.volumeIcon.textContent = (state.muted || state.volume === 0) ? 'volume_off' : 'volume_up';
-      el.playerCard.classList.toggle('playing', state.isPlaying);
-      el.fsPlayer.classList.toggle('playing', state.isPlaying);
+      el.playerCard.classList.toggle('playing', state.isPlaying); el.fsPlayer.classList.toggle('playing', state.isPlaying);
     }
 
     async function resolveTrackThumb(track) {
       if (track.sessionThumbUrl) return track.sessionThumbUrl;
-      if (track.type === 'upload') {
-        if (track.hasThumb) { try { const rec = await getMediaRecord(track.id); if (rec && rec.thumbBlob) return URL.createObjectURL(rec.thumbBlob); } catch (_) {} }
-        return FALLBACK_THUMB;
-      }
+      if (track.type === 'upload') { if (track.hasThumb) { try { const rec = await getMediaRecord(track.id); if (rec && rec.thumbBlob) return URL.createObjectURL(rec.thumbBlob); } catch (_) {} } return FALLBACK_THUMB; }
       return `https://i.ytimg.com/vi/${track.id}/hqdefault.jpg`;
     }
 
     async function updateNowPlayingUI() {
       const track = state.tracks[state.currentIndex];
       if (!track) {
-        el.title.textContent = 'No track selected';
-        el.sub.textContent = 'Add a YouTube link or upload a video track below';
+        el.title.textContent = 'No track selected'; el.sub.textContent = 'Add a YouTube link or upload a video track below';
         el.cover.src = el.miniArt.src = el.fsCover.src = FALLBACK_THUMB;
-        el.miniTitle.textContent = el.fsTitle.textContent = 'Nothing is playing';
-        el.miniSub.textContent = 'Tap to open player';
-        el.fsSub.textContent = 'Add music with Create';
-        el.currentTime.textContent = el.totalTime.textContent = el.fsCurrentTime.textContent = el.fsTotalTime.textContent = '0:00';
-        setProgressVisual(0);
-        return;
+        el.miniTitle.textContent = el.fsTitle.textContent = 'Nothing is playing'; el.miniSub.textContent = 'Tap to open player'; el.fsSub.textContent = 'Add music with Create';
+        el.currentTime.textContent = el.totalTime.textContent = el.fsCurrentTime.textContent = el.fsTotalTime.textContent = '0:00'; setProgressVisual(0); return;
       }
-      const thumb = await resolveTrackThumb(track);
-      const subText = track.type === 'upload' ? 'Uploaded video • Local storage' : `YouTube ID: ${track.id}`;
-      el.title.textContent = el.miniTitle.textContent = el.fsTitle.textContent = track.title;
-      el.sub.textContent = el.miniSub.textContent = el.fsSub.textContent = subText;
+      const thumb = await resolveTrackThumb(track); const subText = track.type === 'upload' ? 'Uploaded video • Local storage' : `YouTube ID: ${track.id}`;
+      el.title.textContent = el.miniTitle.textContent = el.fsTitle.textContent = track.title; el.sub.textContent = el.miniSub.textContent = el.fsSub.textContent = subText;
       el.cover.src = el.miniArt.src = el.fsCover.src = thumb;
     }
 
     function renderQueue() {
       el.queueList.innerHTML = el.simpleQueueList.innerHTML = '';
-      if (!state.tracks.length) {
-        el.queueList.innerHTML = '<div class="empty-state">Your station queue is empty.</div>';
-        el.simpleQueueList.innerHTML = '<div class="empty-state">Tap Create below to add music.</div>';
-        return;
-      }
+      if (!state.tracks.length) { el.queueList.innerHTML = '<div class="empty-state">Your station queue is empty.</div>'; el.simpleQueueList.innerHTML = '<div class="empty-state">Tap Create below to add music.</div>'; return; }
       state.tracks.forEach((track, idx) => {
         const thumbSrc = track.sessionThumbUrl || (track.type === 'upload' ? FALLBACK_THUMB : `https://i.ytimg.com/vi/${track.id}/default.jpg`);
         const buildRow = (showSub) => {
-          const item = document.createElement('div');
-          item.className = 'queue-item' + (idx === state.currentIndex ? ' active' : '');
+          const item = document.createElement('div'); item.className = 'queue-item' + (idx === state.currentIndex ? ' active' : '');
           item.innerHTML = `<div class="queue-thumb"><img src="${thumbSrc}" alt="" /></div><div class="queue-info"><div class="queue-title">${track.title}</div>${showSub ? `<div class="queue-id">${track.type === 'upload' ? 'Uploaded video' : `YouTube ID: ${track.id}`}</div>` : ''}</div>`;
-          const del = document.createElement('button');
-          del.className = 'icon-btn'; del.innerHTML = '<span class="material-symbols-outlined">delete</span>';
+          const del = document.createElement('button'); del.className = 'icon-btn'; del.innerHTML = '<span class="material-symbols-outlined">delete</span>';
           del.addEventListener('click', (e) => { e.stopPropagation(); removeTrack(idx); });
-          item.appendChild(del);
-          item.addEventListener('click', () => playIndex(idx, true));
-          return item;
+          item.appendChild(del); item.addEventListener('click', () => playIndex(idx, true)); return item;
         };
-        el.queueList.appendChild(buildRow(true));
-        el.simpleQueueList.appendChild(buildRow(false));
+        el.queueList.appendChild(buildRow(true)); el.simpleQueueList.appendChild(buildRow(false));
       });
     }
 
     async function removeTrack(idx) {
-      const removed = state.tracks[idx];
-      if (removed && removed.type === 'upload') { try { await deleteMediaRecord(removed.id); } catch (_) {} }
+      const removed = state.tracks[idx]; if (removed && removed.type === 'upload') { try { await deleteMediaRecord(removed.id); } catch (_) {} }
       state.tracks.splice(idx, 1);
       if (!state.tracks.length) { state.currentIndex = -1; state.isPlaying = false; state.endedNeedsRestart = false; state.activeSource = null; videoEngine.pause(); if (playerReady) player.stopVideo(); }
       else if (idx === state.currentIndex) { state.currentIndex = idx % state.tracks.length; await playIndex(state.currentIndex, false); }
@@ -1150,16 +927,13 @@
 
     async function playIndex(idx, autoplay = true) {
       if (idx < 0 || idx >= state.tracks.length) return;
-      state.currentIndex = idx; state.endedNeedsRestart = false;
-      const track = state.tracks[idx];
+      state.currentIndex = idx; state.endedNeedsRestart = false; const track = state.tracks[idx];
       saveState(); await updateNowPlayingUI(); renderQueue(); stopAllEngines();
       if (track.type === 'upload') {
-        state.activeSource = 'local';
-        let blob = track.sessionVideoFile || null;
+        state.activeSource = 'local'; let blob = track.sessionVideoFile || null;
         if (!blob && track.saveLocal) { try { const rec = await getMediaRecord(track.id); if (rec && rec.videoBlob) blob = rec.videoBlob; } catch (_) {} }
         if (!blob) { el.status.textContent = 'Video unavailable'; state.isPlaying = false; updateToggleUI(); return; }
-        if (currentVideoUrl) URL.revokeObjectURL(currentVideoUrl);
-        currentVideoUrl = URL.createObjectURL(blob);
+        if (currentVideoUrl) URL.revokeObjectURL(currentVideoUrl); currentVideoUrl = URL.createObjectURL(blob);
         videoEngine.src = currentVideoUrl; videoEngine.muted = state.muted; videoEngine.volume = state.volume / 100;
         if (autoplay) { el.status.textContent = 'Loading...'; try { await videoEngine.play(); } catch (_) { el.status.textContent = 'Ready'; } }
       } else {
@@ -1171,7 +945,6 @@
     function handleTrackEnded() {
       stopProgressLoop();
       if (state.repeat) { if (state.activeSource === 'local') { videoEngine.currentTime = 0; videoEngine.play(); } else if (playerReady) { player.seekTo(0, true); player.playVideo(); } return; }
-      if (state.autoReplay) { state.isPlaying = false; state.endedNeedsRestart = true; el.status.textContent = 'Finished'; setProgressVisual(1); updateToggleUI(); return; }
       nextTrack();
     }
     function nextTrack() { if (!state.tracks.length) return; playIndex((state.currentIndex + 1) % state.tracks.length, true); }
@@ -1179,13 +952,10 @@
     function startProgressLoop() {
       stopProgressLoop();
       progressTimer = setInterval(() => {
-        if (isSeeking) return;
-        let d = 0, c = 0;
+        if (isSeeking) return; let d = 0, c = 0;
         if (state.activeSource === 'local') { d = videoEngine.duration || 0; c = videoEngine.currentTime || 0; }
         else if (state.activeSource === 'youtube' && playerReady) { d = player.getDuration() || 0; c = player.getCurrentTime() || 0; }
-        el.currentTime.textContent = el.fsCurrentTime.textContent = formatTime(c);
-        el.totalTime.textContent = el.fsTotalTime.textContent = formatTime(d);
-        setProgressVisual(d > 0 ? c / d : 0);
+        el.currentTime.textContent = el.fsCurrentTime.textContent = formatTime(c); el.totalTime.textContent = el.fsTotalTime.textContent = formatTime(d); setProgressVisual(d > 0 ? c / d : 0);
       }, 250);
     }
     function stopProgressLoop() { if (progressTimer) clearInterval(progressTimer); progressTimer = null; }
@@ -1197,8 +967,7 @@
     const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
     window.onYouTubeIframeAPIReady = function () {
       const origin = window.location.protocol.startsWith('http') ? window.location.origin : undefined;
-      const vars = { autoplay: 0, controls: 0, disablekb: 1, fs: 0, playsinline: 1, rel: 0, enablejsapi: 1 };
-      if (origin) vars.origin = origin;
+      const vars = { autoplay: 0, controls: 0, disablekb: 1, fs: 0, playsinline: 1, rel: 0, enablejsapi: 1 }; if (origin) vars.origin = origin;
       player = new YT.Player('yt-player', {
         height: '200', width: '200', playerVars: vars,
         events: {
@@ -1207,36 +976,21 @@
             if (state.activeSource !== 'youtube') return;
             if (ev.data === YT.PlayerState.PLAYING) { state.isPlaying = true; state.endedNeedsRestart = false; el.status.textContent = 'Now Playing'; startProgressLoop(); }
             else if (ev.data === YT.PlayerState.PAUSED) { state.isPlaying = false; el.status.textContent = 'Paused'; stopProgressLoop(); }
-            else if (ev.data === YT.PlayerState.ENDED) handleTrackEnded();
-            updateToggleUI();
+            else if (ev.data === YT.PlayerState.ENDED) handleTrackEnded(); updateToggleUI();
           }
         }
       });
     };
 
     function togglePlay() {
-      if (!state.tracks.length) return;
-      if (state.currentIndex < 0) state.currentIndex = 0;
-      const track = state.tracks[state.currentIndex];
-      if (track.type === 'upload') {
-        state.activeSource = 'local';
-        if (!videoEngine.src) { playIndex(state.currentIndex, true); return; }
-        if (videoEngine.paused) videoEngine.play(); else videoEngine.pause();
-      } else {
-        state.activeSource = 'youtube';
-        if (!playerReady) return;
-        if (state.isPlaying) player.pauseVideo(); else player.playVideo();
-      }
+      if (!state.tracks.length) return; if (state.currentIndex < 0) state.currentIndex = 0; const track = state.tracks[state.currentIndex];
+      if (track.type === 'upload') { state.activeSource = 'local'; if (!videoEngine.src) { playIndex(state.currentIndex, true); return; } if (videoEngine.paused) videoEngine.play(); else videoEngine.pause(); }
+      else { state.activeSource = 'youtube'; if (!playerReady) return; if (state.isPlaying) player.pauseVideo(); else player.playVideo(); }
     }
 
     function bindSeek(bar) {
       bar.addEventListener('input', (e) => { isSeeking = true; setProgressVisual(Number(e.target.value) / 100); });
-      bar.addEventListener('change', (e) => {
-        const ratio = Number(e.target.value) / 100;
-        if (state.activeSource === 'local' && videoEngine.duration) videoEngine.currentTime = ratio * videoEngine.duration;
-        else if (state.activeSource === 'youtube' && playerReady) player.seekTo(ratio * (player.getDuration() || 0), true);
-        isSeeking = false;
-      });
+      bar.addEventListener('change', (e) => { const ratio = Number(e.target.value) / 100; if (state.activeSource === 'local' && videoEngine.duration) videoEngine.currentTime = ratio * videoEngine.duration; else if (state.activeSource === 'youtube' && playerReady) player.seekTo(ratio * (player.getDuration() || 0), true); isSeeking = false; });
     }
 
     [el.playBtn, el.fsPlayBtn].forEach(b => b.addEventListener('click', togglePlay));
@@ -1245,169 +999,57 @@
     el.fsCloseBtn.addEventListener('click', () => el.fsPlayer.classList.remove('open'));
     [el.nextBtn, el.fsNextBtn].forEach(b => b.addEventListener('click', nextTrack));
     [el.prevBtn, el.fsPrevBtn].forEach(b => b.addEventListener('click', prevTrack));
-    [el.shuffleBtn, el.fsShuffleBtn].forEach(b => b.addEventListener('click', () => { state.shuffle = !state.shuffle; saveState(); updateToggleUI(); }));
     [el.repeatBtn, el.fsRepeatBtn].forEach(b => b.addEventListener('click', () => { state.repeat = !state.repeat; saveState(); updateToggleUI(); }));
     bindSeek(el.seekBar); bindSeek(el.fsSeekBar);
-
     el.volumeBar.addEventListener('input', (e) => { state.volume = Number(e.target.value); state.muted = state.volume === 0; videoEngine.volume = state.volume / 100; if (playerReady) player.setVolume(state.volume); saveState(); updateToggleUI(); });
     el.muteBtn.addEventListener('click', () => { state.muted = !state.muted; videoEngine.muted = state.muted; if (playerReady) (state.muted ? player.mute() : player.unMute()); updateToggleUI(); });
 
-    function commitYouTubeTrack(trackObj) {
-      state.tracks.push(trackObj);
-      if (state.currentIndex === -1) { state.currentIndex = 0; state.activeSource = 'youtube'; if (playerReady) player.cueVideoById(trackObj.id); }
-      saveState(); updateNowPlayingUI(); renderQueue();
-    }
+    function commitYouTubeTrack(trackObj) { state.tracks.push(trackObj); if (state.currentIndex === -1) { state.currentIndex = 0; state.activeSource = 'youtube'; if (playerReady) player.cueVideoById(trackObj.id); } saveState(); updateNowPlayingUI(); renderQueue(); }
+    function queueYouTubeAdd(trackObj) { if (state.skipYouTubeAdWarning) { commitYouTubeTrack(trackObj); return; } pendingYouTubeTrack = trackObj; el.ytRemindCheckbox.checked = true; el.ytAdDialog.returnValue = ''; el.ytAdDialog.showModal(); }
+    el.ytAdDialog.addEventListener('close', () => { const trackObj = pendingYouTubeTrack; pendingYouTubeTrack = null; if (!trackObj || el.ytAdDialog.returnValue !== 'confirm') return; state.skipYouTubeAdWarning = !el.ytRemindCheckbox.checked; commitYouTubeTrack(trackObj); });
+    el.addForm.addEventListener('submit', (e) => { e.preventDefault(); const id = extractVideoId(el.urlInput.value); if (!id) { el.formError.style.display = 'block'; return; } el.formError.style.display = 'none'; queueYouTubeAdd({ id, type: 'youtube', title: el.titleInput.value.trim() || `Track (${id})`, saveLocal: true }); el.urlInput.value = el.titleInput.value = ''; });
 
-    function queueYouTubeAdd(trackObj) {
-      if (state.skipYouTubeAdWarning) { commitYouTubeTrack(trackObj); return; }
-      pendingYouTubeTrack = trackObj;
-      el.ytRemindCheckbox.checked = true;
-      el.ytAdDialog.returnValue = '';
-      el.ytAdDialog.showModal();
-    }
-
-    el.ytAdDialog.addEventListener('close', () => {
-      const trackObj = pendingYouTubeTrack; pendingYouTubeTrack = null;
-      if (!trackObj || el.ytAdDialog.returnValue !== 'confirm') return;
-      state.skipYouTubeAdWarning = !el.ytRemindCheckbox.checked;
-      commitYouTubeTrack(trackObj);
-    });
-
-    el.addForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const id = extractVideoId(el.urlInput.value);
-      if (!id) { el.formError.style.display = 'block'; return; }
-      el.formError.style.display = 'none';
-      queueYouTubeAdd({ id, type: 'youtube', title: el.titleInput.value.trim() || `Track (${id})`, saveLocal: true });
-      el.urlInput.value = el.titleInput.value = '';
-    });
-
-    // Multi-Step Create Wizard
-    function setWizardStep(step) {
-      wizard.step = step;
-      document.querySelectorAll('.wizard-step-pane').forEach(p => p.classList.toggle('active', p.dataset.step === step));
-      el.wizardStepLabel.textContent = `Create • ${step}`;
-    }
-
+    function setWizardStep(step) { wizard.step = step; document.querySelectorAll('.wizard-step-pane').forEach(p => p.classList.toggle('active', p.dataset.step === step)); el.wizardStepLabel.textContent = `Create • ${step}`; }
     el.navCreateBtn.addEventListener('click', () => {
       Object.assign(wizard, { name: '', source: null, ytUrl: '', ytId: null, ytThumb: null, videoFile: null, thumbFile: null, step: '1' });
-      el.wizardNameInput.value = el.wizardYtUrl.value = '';
-      el.wizardVideoMeta.textContent = 'No video selected yet.';
-      el.wizardThumbMeta.textContent = 'Uses default WAN SEA RADIO cover if skipped.';
-      el.wizardYtThumbMeta.textContent = "Optional — uses YouTube's thumbnail if skipped.";
-      el.choiceYt.classList.remove('selected'); el.choiceUpload.classList.remove('selected');
-      setWizardStep('1');
-      el.wizardOverlay.classList.add('open');
+      el.wizardNameInput.value = el.wizardYtUrl.value = ''; el.wizardVideoMeta.textContent = 'No video selected yet.'; el.wizardThumbMeta.textContent = 'Uses default WAN SEA RADIO cover if skipped.'; el.wizardYtThumbMeta.textContent = "Optional — uses YouTube's thumbnail if skipped.";
+      el.choiceYt.classList.remove('selected'); el.choiceUpload.classList.remove('selected'); setWizardStep('1'); el.wizardOverlay.classList.add('open');
     });
-
     el.wizardCloseBtn.addEventListener('click', () => el.wizardOverlay.classList.remove('open'));
-    el.wizardBackBtn.addEventListener('click', () => {
-      if (wizard.step === '1') el.wizardOverlay.classList.remove('open');
-      else if (wizard.step === '2') setWizardStep('1');
-      else if (wizard.step === '3yt' || wizard.step === '3up') setWizardStep('2');
-      else if (wizard.step === '4yt') setWizardStep('3yt');
-      else if (wizard.step === '4up') setWizardStep('3up');
-    });
-
-    el.wizardNext1.addEventListener('click', () => {
-      const name = el.wizardNameInput.value.trim();
-      if (!name) { el.wizardNameError.style.display = 'block'; return; }
-      el.wizardNameError.style.display = 'none'; wizard.name = name; setWizardStep('2');
-    });
+    el.wizardBackBtn.addEventListener('click', () => { if (wizard.step === '1') el.wizardOverlay.classList.remove('open'); else if (wizard.step === '2') setWizardStep('1'); else if (wizard.step === '3yt' || wizard.step === '3up') setWizardStep('2'); else if (wizard.step === '4yt') setWizardStep('3yt'); else if (wizard.step === '4up') setWizardStep('3up'); });
+    el.wizardNext1.addEventListener('click', () => { const name = el.wizardNameInput.value.trim(); if (!name) { el.wizardNameError.style.display = 'block'; return; } el.wizardNameError.style.display = 'none'; wizard.name = name; setWizardStep('2'); });
     el.choiceYt.addEventListener('click', () => { wizard.source = 'youtube'; el.choiceYt.classList.add('selected'); el.choiceUpload.classList.remove('selected'); });
     el.choiceUpload.addEventListener('click', () => { wizard.source = 'upload'; el.choiceUpload.classList.add('selected'); el.choiceYt.classList.remove('selected'); });
     el.wizardPrev2.addEventListener('click', () => setWizardStep('1'));
-    el.wizardNext2.addEventListener('click', () => {
-      if (!wizard.source) { el.wizardSourceError.style.display = 'block'; return; }
-      el.wizardSourceError.style.display = 'none';
-      setWizardStep(wizard.source === 'youtube' ? '3yt' : '3up');
-    });
-
+    el.wizardNext2.addEventListener('click', () => { if (!wizard.source) { el.wizardSourceError.style.display = 'block'; return; } el.wizardSourceError.style.display = 'none'; setWizardStep(wizard.source === 'youtube' ? '3yt' : '3up'); });
     el.wizardPickYtThumb.addEventListener('click', () => { wizardYtThumbInput.value = ''; wizardYtThumbInput.click(); });
     wizardYtThumbInput.addEventListener('change', () => { const f = wizardYtThumbInput.files?.[0]; if (f) { wizard.ytThumb = f; el.wizardYtThumbMeta.textContent = `Thumbnail: ${f.name}`; } });
     el.wizardPrev3yt.addEventListener('click', () => setWizardStep('2'));
-    el.wizardNext3yt.addEventListener('click', () => {
-      const id = extractVideoId(el.wizardYtUrl.value);
-      if (!id) { el.wizardYtError.style.display = 'block'; return; }
-      el.wizardYtError.style.display = 'none'; wizard.ytUrl = el.wizardYtUrl.value.trim(); wizard.ytId = id;
-      el.wizardYtSummaryTitle.textContent = wizard.name; el.wizardYtSummaryUrl.textContent = wizard.ytUrl;
-      setWizardStep('4yt');
-    });
+    el.wizardNext3yt.addEventListener('click', () => { const id = extractVideoId(el.wizardYtUrl.value); if (!id) { el.wizardYtError.style.display = 'block'; return; } el.wizardYtError.style.display = 'none'; wizard.ytUrl = el.wizardYtUrl.value.trim(); wizard.ytId = id; el.wizardYtSummaryTitle.textContent = wizard.name; el.wizardYtSummaryUrl.textContent = wizard.ytUrl; setWizardStep('4yt'); });
     el.wizardPrev4yt.addEventListener('click', () => setWizardStep('3yt'));
-    el.wizardFinishYt.addEventListener('click', async () => {
-      const trackId = wizard.ytId;
-      const trackObj = {
-        id: trackId, type: 'youtube', title: wizard.name, saveLocal: true,
-        hasThumb: Boolean(wizard.ytThumb),
-        sessionThumbUrl: wizard.ytThumb ? URL.createObjectURL(wizard.ytThumb) : null
-      };
-      if (wizard.ytThumb) { try { await saveMediaRecord(trackId, null, wizard.ytThumb); } catch (_) {} }
-      el.wizardOverlay.classList.remove('open');
-      queueYouTubeAdd(trackObj);
-    });
-
+    el.wizardFinishYt.addEventListener('click', async () => { const trackObj = { id: wizard.ytId, type: 'youtube', title: wizard.name, saveLocal: true, hasThumb: Boolean(wizard.ytThumb), sessionThumbUrl: wizard.ytThumb ? URL.createObjectURL(wizard.ytThumb) : null }; if (wizard.ytThumb) { try { await saveMediaRecord(wizard.ytId, null, wizard.ytThumb); } catch (_) {} } el.wizardOverlay.classList.remove('open'); queueYouTubeAdd(trackObj); });
     el.wizardPickVideo.addEventListener('click', () => { wizardVideoInput.value = ''; wizardVideoInput.click(); });
     wizardVideoInput.addEventListener('change', () => { const f = wizardVideoInput.files?.[0]; if (f) { wizard.videoFile = f; el.wizardVideoMeta.textContent = `Selected: ${f.name}`; } });
     el.wizardPickThumb.addEventListener('click', () => { wizardThumbInput.value = ''; wizardThumbInput.click(); });
     wizardThumbInput.addEventListener('change', () => { const f = wizardThumbInput.files?.[0]; if (f) { wizard.thumbFile = f; el.wizardThumbMeta.textContent = `Thumbnail: ${f.name}`; } });
     el.wizardPrev3up.addEventListener('click', () => setWizardStep('2'));
-    el.wizardNext3up.addEventListener('click', () => {
-      if (!wizard.videoFile) { el.wizardVideoError.style.display = 'block'; return; }
-      el.wizardVideoError.style.display = 'none';
-      el.wizardUpSummaryTitle.textContent = wizard.name; el.wizardUpSummaryFile.textContent = wizard.videoFile.name;
-      setWizardStep('4up');
-    });
+    el.wizardNext3up.addEventListener('click', () => { if (!wizard.videoFile) { el.wizardVideoError.style.display = 'block'; return; } el.wizardVideoError.style.display = 'none'; el.wizardUpSummaryTitle.textContent = wizard.name; el.wizardUpSummaryFile.textContent = wizard.videoFile.name; setWizardStep('4up'); });
     el.wizardPrev4up.addEventListener('click', () => setWizardStep('3up'));
-    el.wizardFinishUp.addEventListener('click', async () => {
-      const trackId = `upload_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-      try { await saveMediaRecord(trackId, wizard.videoFile, wizard.thumbFile || null); } catch (_) {}
-      state.tracks.push({
-        id: trackId, type: 'upload', title: wizard.name, saveLocal: true,
-        fileName: wizard.videoFile.name, hasThumb: Boolean(wizard.thumbFile),
-        sessionVideoFile: wizard.videoFile, sessionThumbUrl: wizard.thumbFile ? URL.createObjectURL(wizard.thumbFile) : null
-      });
-      const idx = state.tracks.length - 1;
-      saveState(); renderQueue(); el.wizardOverlay.classList.remove('open'); await playIndex(idx, true);
-    });
+    el.wizardFinishUp.addEventListener('click', async () => { const trackId = `upload_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`; try { await saveMediaRecord(trackId, wizard.videoFile, wizard.thumbFile || null); } catch (_) {} state.tracks.push({ id: trackId, type: 'upload', title: wizard.name, saveLocal: true, fileName: wizard.videoFile.name, hasThumb: Boolean(wizard.thumbFile), sessionVideoFile: wizard.videoFile, sessionThumbUrl: wizard.thumbFile ? URL.createObjectURL(wizard.thumbFile) : null }); const idx = state.tracks.length - 1; saveState(); renderQueue(); el.wizardOverlay.classList.remove('open'); await playIndex(idx, true); });
 
-    // Classic Upload Modal
     el.openUploadBtn.addEventListener('click', () => { videoInput.value = ''; videoInput.click(); });
     el.pickThumbBtn.addEventListener('click', () => { thumbInput.value = ''; thumbInput.click(); });
     thumbInput.addEventListener('change', () => { const f = thumbInput.files?.[0]; if (f) { pendingThumbFile = f; el.thumbFileMeta.textContent = `Thumbnail: ${f.name}`; } });
-    videoInput.addEventListener('change', () => {
-      const file = videoInput.files?.[0]; if (!file) return;
-      pendingUploadFile = file; pendingThumbFile = null;
-      el.uploadNameInput.value = ''; el.uploadError.style.display = 'none'; el.thumbFileMeta.textContent = '';
-      el.uploadFileMeta.textContent = `Selected video: ${file.name}`;
-      el.uploadModal.classList.add('open');
-    });
+    videoInput.addEventListener('change', () => { const file = videoInput.files?.[0]; if (!file) return; pendingUploadFile = file; pendingThumbFile = null; el.uploadNameInput.value = ''; el.uploadError.style.display = 'none'; el.thumbFileMeta.textContent = ''; el.uploadFileMeta.textContent = `Selected video: ${file.name}`; el.uploadModal.classList.add('open'); });
     el.cancelUploadBtn.addEventListener('click', () => { pendingUploadFile = pendingThumbFile = null; el.uploadModal.classList.remove('open'); });
-    el.uploadModalForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = el.uploadNameInput.value.trim(); if (!name || !pendingUploadFile) return;
-      const shouldSaveLocal = (state.saveEverything || state.simpleMode) ? true : el.saveLocalCheckbox.checked;
-      const trackId = `upload_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-      if (shouldSaveLocal) { try { await saveMediaRecord(trackId, pendingUploadFile, pendingThumbFile || null); } catch (_) {} }
-      state.tracks.push({ id: trackId, type: 'upload', title: name, saveLocal: shouldSaveLocal, fileName: pendingUploadFile.name, hasThumb: Boolean(pendingThumbFile), sessionVideoFile: pendingUploadFile, sessionThumbUrl: pendingThumbFile ? URL.createObjectURL(pendingThumbFile) : null });
-      const idx = state.tracks.length - 1;
-      saveState(); renderQueue(); el.uploadModal.classList.remove('open'); await playIndex(idx, true);
-    });
+    el.uploadModalForm.addEventListener('submit', async (e) => { e.preventDefault(); const name = el.uploadNameInput.value.trim(); if (!name || !pendingUploadFile) return; const shouldSaveLocal = (state.saveEverything || state.simpleMode) ? true : el.saveLocalCheckbox.checked; const trackId = `upload_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`; if (shouldSaveLocal) { try { await saveMediaRecord(trackId, pendingUploadFile, pendingThumbFile || null); } catch (_) {} } state.tracks.push({ id: trackId, type: 'upload', title: name, saveLocal: shouldSaveLocal, fileName: pendingUploadFile.name, hasThumb: Boolean(pendingThumbFile), sessionVideoFile: pendingUploadFile, sessionThumbUrl: pendingThumbFile ? URL.createObjectURL(pendingThumbFile) : null }); const idx = state.tracks.length - 1; saveState(); renderQueue(); el.uploadModal.classList.remove('open'); await playIndex(idx, true); });
 
-    // Settings & Mode Dialogs
     const openSettings = () => { applyAppearance(); el.settingsModal.classList.add('open'); };
-    el.openSettingsBtn.addEventListener('click', openSettings);
-    el.navSettingsBtn.addEventListener('click', openSettings);
-    el.closeSettingsBtn.addEventListener('click', () => el.settingsModal.classList.remove('open'));
-    el.doneSettingsBtn.addEventListener('click', () => el.settingsModal.classList.remove('open'));
+    el.openSettingsBtn.addEventListener('click', openSettings); el.navSettingsBtn.addEventListener('click', openSettings);
+    el.closeSettingsBtn.addEventListener('click', () => el.settingsModal.classList.remove('open')); el.doneSettingsBtn.addEventListener('click', () => el.settingsModal.classList.remove('open'));
 
-    el.simpleModeToggle.addEventListener('change', (e) => {
-      if (e.target.checked) { e.target.checked = false; el.simpleWarningDialog.returnValue = ''; el.simpleWarningDialog.showModal(); }
-      else { state.simpleMode = state.simpleModeSetupComplete = false; saveState(); applyAppearance(); }
-    });
-    el.simpleWarningDialog.addEventListener('close', () => {
-      if (el.simpleWarningDialog.returnValue !== 'enable') { el.simpleModeToggle.checked = state.simpleMode; return; }
-      state.simpleMode = true; state.simpleModeSetupComplete = false; el.settingsModal.classList.remove('open'); saveState(); applyAppearance();
-    });
+    el.simpleModeToggle.addEventListener('change', (e) => { if (e.target.checked) { e.target.checked = false; el.simpleWarningDialog.returnValue = ''; el.simpleWarningDialog.showModal(); } else { state.simpleMode = state.simpleModeSetupComplete = false; saveState(); applyAppearance(); } });
+    el.simpleWarningDialog.addEventListener('close', () => { if (el.simpleWarningDialog.returnValue !== 'enable') { el.simpleModeToggle.checked = state.simpleMode; return; } state.simpleMode = true; state.simpleModeSetupComplete = false; el.settingsModal.classList.remove('open'); saveState(); applyAppearance(); });
 
     el.setupNext1.addEventListener('click', () => { el.setupStep1.classList.remove('active'); el.setupStep2.classList.add('active'); });
     el.setupThemeSelect.addEventListener('change', (e) => { state.theme = e.target.value; saveState(); applyAppearance(); });
@@ -1415,25 +1057,12 @@
     el.setupNext2.addEventListener('click', () => { state.simpleModeSetupComplete = true; saveState(); applyAppearance(); });
 
     el.revertDesignBtn.addEventListener('click', () => { el.revertDialog.returnValue = ''; el.revertDialog.showModal(); });
-    el.revertDialog.addEventListener('close', () => {
-      if (el.revertDialog.returnValue !== 'proceed') return;
-      state.simpleMode = state.simpleModeSetupComplete = false; saveState(); applyAppearance();
-    });
+    el.revertDialog.addEventListener('close', () => { if (el.revertDialog.returnValue !== 'proceed') return; state.simpleMode = state.simpleModeSetupComplete = false; saveState(); applyAppearance(); });
 
-    el.autoReplayToggle.addEventListener('change', (e) => { state.autoReplay = e.target.checked; saveState(); updateToggleUI(); });
     el.saveEverythingToggle.addEventListener('change', (e) => { state.saveEverything = e.target.checked; saveState(); });
-    el.swatchGrid.addEventListener('click', (e) => {
-      const btn = e.target.closest('.swatch-btn'); if (!btn) return;
-      if (btn.dataset.mode === 'accent') state.accent = btn.dataset.value;
-      if (btn.dataset.mode === 'theme') state.theme = btn.dataset.value;
-      saveState(); applyAppearance();
-    });
+    el.swatchGrid.addEventListener('click', (e) => { const btn = e.target.closest('.swatch-btn'); if (!btn) return; if (btn.dataset.mode === 'accent') state.accent = btn.dataset.value; if (btn.dataset.mode === 'theme') state.theme = btn.dataset.value; saveState(); applyAppearance(); });
 
-    loadState();
-    applyAppearance();
-    updateToggleUI();
-    updateNowPlayingUI();
-    renderQueue();
+    loadState(); applyAppearance(); updateToggleUI(); updateNowPlayingUI(); renderQueue();
   </script>
 </body>
 </html>
