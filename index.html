@@ -239,7 +239,7 @@
       visibility: hidden; pointer-events: none; opacity: 0; transform: translateY(28px);
       transition: opacity 0.3s var(--ease-m3), transform 0.34s var(--ease-m3), visibility 0.3s allow-discrete;
     }
-    .fullscreen-player { z-index: 180; justify-content: space-between; padding: 18px 22px calc(28px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+    .fullscreen-player { z-index: 180; justify-content: space-between; padding: 16px 20px calc(24px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
     .wizard-overlay { z-index: 190; padding: 18px 20px calc(26px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
     .setup-overlay { z-index: 200; justify-content: space-between; padding: 24px 24px calc(28px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 84%, transparent); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
 
@@ -249,8 +249,8 @@
 
     .fs-top { display: flex; align-items: center; justify-content: space-between; }
     .fs-label { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--on-surface-variant); font-weight: 500; }
-    .fs-body { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 460px; width: 100%; margin: 0 auto; gap: 18px; }
-    .fs-cover { width: 100%; aspect-ratio: 1 / 1; max-height: 360px; border-radius: 28px; object-fit: cover; box-shadow: 0 16px 38px rgba(0,0,0,0.45); background: var(--surface-high); }
+    .fs-body { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 480px; width: 100%; margin: 0 auto; gap: 16px; }
+    .fs-cover { width: 100%; max-width: 420px; aspect-ratio: 1 / 1; max-height: min(54vh, 420px); align-self: center; border-radius: 28px; object-fit: cover; box-shadow: 0 16px 38px rgba(0,0,0,0.45); background: var(--surface-high); }
     .fs-title { font-size: 24px; font-weight: 700; color: var(--on-surface-heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .fs-sub { font-size: 14px; color: var(--on-surface-variant); margin-top: 2px; }
 
@@ -720,7 +720,7 @@
 
   <script>
     const FALLBACK_THUMB = 'https://i.postimg.cc/6Q6TBLNj/Untitled5-20261220123345.png';
-    const STORAGE_KEY = 'wan_sea_radio_data_v8';
+    const STORAGE_KEY = 'wan_sea_radio_data_v9';
     const DB_NAME = 'wan_sea_radio_media_db';
     const DB_STORE = 'media';
 
@@ -732,9 +732,10 @@
 
     const wizard = { name: '', source: null, ytUrl: '', ytId: null, ytThumb: null, videoFile: null, thumbFile: null, step: '1' };
     let pendingUploadFile = null, pendingThumbFile = null, pendingYouTubeTrack = null, currentVideoUrl = null;
-    let player = null, playerReady = false, progressTimer = null, isSeeking = false;
+    let player = null, playerReady = false, progressTimer = null, isSeeking = false, endingGuard = false;
 
     const videoEngine = document.getElementById('local-video-engine');
+    videoEngine.loop = false;
     const videoInput = document.getElementById('video-upload-input');
     const thumbInput = document.getElementById('thumb-upload-input');
     const wizardVideoInput = document.getElementById('wizard-video-input');
@@ -862,8 +863,10 @@
     function updateToggleUI() {
       const iconName = (state.endedNeedsRestart && !state.isPlaying) ? 'replay' : (state.isPlaying ? 'pause' : 'play_arrow');
       el.playIcon.textContent = el.miniPlayIcon.textContent = el.fsPlayIcon.textContent = iconName;
-      el.repeatBtn.classList.toggle('active', state.repeat); el.fsRepeatBtn.classList.toggle('active', state.repeat);
-      el.playerCard.classList.toggle('playing', state.isPlaying); el.fsPlayer.classList.toggle('playing', state.isPlaying);
+      el.repeatBtn.classList.toggle('active', Boolean(state.repeat));
+      el.fsRepeatBtn.classList.toggle('active', Boolean(state.repeat));
+      el.playerCard.classList.toggle('playing', state.isPlaying);
+      el.fsPlayer.classList.toggle('playing', state.isPlaying);
     }
 
     async function resolveTrackThumb(track) {
@@ -914,13 +917,14 @@
 
     async function playIndex(idx, autoplay = true) {
       if (idx < 0 || idx >= state.tracks.length) return;
-      state.currentIndex = idx; state.endedNeedsRestart = false; const track = state.tracks[idx];
+      state.currentIndex = idx; state.endedNeedsRestart = false; endingGuard = false; const track = state.tracks[idx];
       saveState(); await updateNowPlayingUI(); renderQueue(); stopAllEngines();
       if (track.type === 'upload') {
         state.activeSource = 'local'; let blob = track.sessionVideoFile || null;
         if (!blob && track.saveLocal) { try { const rec = await getMediaRecord(track.id); if (rec && rec.videoBlob) blob = rec.videoBlob; } catch (_) {} }
         if (!blob) { el.status.textContent = 'Video unavailable'; state.isPlaying = false; updateToggleUI(); return; }
         if (currentVideoUrl) URL.revokeObjectURL(currentVideoUrl); currentVideoUrl = URL.createObjectURL(blob);
+        videoEngine.loop = false;
         videoEngine.src = currentVideoUrl;
         if (autoplay) { el.status.textContent = 'Loading...'; try { await videoEngine.play(); } catch (_) { el.status.textContent = 'Ready'; } }
       } else {
@@ -930,10 +934,39 @@
     }
 
     function handleTrackEnded() {
+      if (endingGuard) return;
+      endingGuard = true;
       stopProgressLoop();
-      if (state.repeat) { if (state.activeSource === 'local') { videoEngine.currentTime = 0; videoEngine.play(); } else if (playerReady) { player.seekTo(0, true); player.playVideo(); } return; }
-      nextTrack();
+
+      if (Boolean(state.repeat)) {
+        if (state.activeSource === 'local') {
+          videoEngine.loop = false;
+          videoEngine.currentTime = 0;
+          videoEngine.play().finally(() => { endingGuard = false; });
+        } else if (playerReady) {
+          player.seekTo(0, true);
+          player.playVideo();
+          setTimeout(() => { endingGuard = false; }, 350);
+        } else {
+          endingGuard = false;
+        }
+        return;
+      }
+
+      if (state.tracks.length > 1) {
+        const nextIdx = (state.currentIndex + 1) % state.tracks.length;
+        playIndex(nextIdx, true).finally(() => { endingGuard = false; });
+        return;
+      }
+
+      state.isPlaying = false;
+      state.endedNeedsRestart = true;
+      el.status.textContent = 'Finished';
+      setProgressVisual(1);
+      updateToggleUI();
+      endingGuard = false;
     }
+
     function nextTrack() { if (!state.tracks.length) return; playIndex((state.currentIndex + 1) % state.tracks.length, true); }
     function prevTrack() { if (!state.tracks.length) return; playIndex((state.currentIndex - 1 + state.tracks.length) % state.tracks.length, true); }
     function startProgressLoop() {
@@ -947,21 +980,21 @@
     }
     function stopProgressLoop() { if (progressTimer) clearInterval(progressTimer); progressTimer = null; }
 
-    videoEngine.addEventListener('play', () => { state.isPlaying = true; state.endedNeedsRestart = false; el.status.textContent = 'Now Playing'; updateToggleUI(); startProgressLoop(); });
+    videoEngine.addEventListener('play', () => { endingGuard = false; state.isPlaying = true; state.endedNeedsRestart = false; el.status.textContent = 'Now Playing'; updateToggleUI(); startProgressLoop(); });
     videoEngine.addEventListener('pause', () => { if (state.activeSource === 'local' && !videoEngine.ended) { state.isPlaying = false; el.status.textContent = 'Paused'; updateToggleUI(); stopProgressLoop(); } });
     videoEngine.addEventListener('ended', handleTrackEnded);
 
     const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
     window.onYouTubeIframeAPIReady = function () {
       const origin = window.location.protocol.startsWith('http') ? window.location.origin : undefined;
-      const vars = { autoplay: 0, controls: 0, disablekb: 1, fs: 0, playsinline: 1, rel: 0, enablejsapi: 1 }; if (origin) vars.origin = origin;
+      const vars = { autoplay: 0, controls: 0, disablekb: 1, fs: 0, playsinline: 1, rel: 0, loop: 0, enablejsapi: 1 }; if (origin) vars.origin = origin;
       player = new YT.Player('yt-player', {
         height: '200', width: '200', playerVars: vars,
         events: {
           onReady: () => { playerReady = true; const t = state.tracks[state.currentIndex]; if (t && t.type !== 'upload') { state.activeSource = 'youtube'; player.cueVideoById(t.id); } },
           onStateChange: (ev) => {
             if (state.activeSource !== 'youtube') return;
-            if (ev.data === YT.PlayerState.PLAYING) { state.isPlaying = true; state.endedNeedsRestart = false; el.status.textContent = 'Now Playing'; startProgressLoop(); }
+            if (ev.data === YT.PlayerState.PLAYING) { endingGuard = false; state.isPlaying = true; state.endedNeedsRestart = false; el.status.textContent = 'Now Playing'; startProgressLoop(); }
             else if (ev.data === YT.PlayerState.PAUSED) { state.isPlaying = false; el.status.textContent = 'Paused'; stopProgressLoop(); }
             else if (ev.data === YT.PlayerState.ENDED) handleTrackEnded(); updateToggleUI();
           }
@@ -971,7 +1004,8 @@
 
     function togglePlay() {
       if (!state.tracks.length) return; if (state.currentIndex < 0) state.currentIndex = 0; const track = state.tracks[state.currentIndex];
-      if (track.type === 'upload') { state.activeSource = 'local'; if (!videoEngine.src) { playIndex(state.currentIndex, true); return; } if (videoEngine.paused) videoEngine.play(); else videoEngine.pause(); }
+      if (state.endedNeedsRestart && !state.isPlaying) { playIndex(state.currentIndex, true); return; }
+      if (track.type === 'upload') { state.activeSource = 'local'; videoEngine.loop = false; if (!videoEngine.src) { playIndex(state.currentIndex, true); return; } if (videoEngine.paused) videoEngine.play(); else videoEngine.pause(); }
       else { state.activeSource = 'youtube'; if (!playerReady) return; if (state.isPlaying) player.pauseVideo(); else player.playVideo(); }
     }
 
