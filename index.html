@@ -349,7 +349,7 @@
       transition: border-color 0.2s var(--ease-m3), background 0.2s var(--ease-m3), transform 0.16s var(--ease-m3);
     }
     .choice-btn:active { transform: scale(0.98); }
-    .choice-btn.selected { border-color: var(--primary); background: var(--primary-container); color: var(--primary); }
+    .choice-btn.selected { border-color: var(--primary); background: var(--primary-container); color: #FFFFFF; }
     .wizard-footer { display: flex; justify-content: space-between; gap: 10px; padding-top: 18px; }
 
     .setup-step { display: none; flex: 1; flex-direction: column; animation: stepIn 0.28s var(--ease-m3); }
@@ -373,7 +373,7 @@
     @starting-style { dialog.m3-dialog[open]::backdrop { background: rgba(10,7,6,0); backdrop-filter: blur(0); } }
     dialog.m3-dialog h3 { font-size: 18px; font-weight: 500; color: var(--on-surface-heading); margin-bottom: 10px; line-height: 1.38; }
     dialog.m3-dialog p { font-size: 14px; color: var(--on-surface-variant); line-height: 1.5; }
-    dialog.m3-dialog menu { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+    dialog.m3-dialog menu { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
 
     /* Modals */
     .modal-backdrop {
@@ -407,7 +407,18 @@
     .switch input:checked + .switch-slider::before { transform: translateX(22px); background: var(--on-primary); }
     .swatch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
     .swatch-btn { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--outline); background: var(--surface-low); color: var(--on-surface); font-size: 13px; font-weight: 500; cursor: pointer; }
-    .swatch-btn.active { border-color: var(--primary); background: var(--primary-container); color: var(--on-surface-heading); }
+    #swatch-grid .swatch-btn.active,
+    #setup-swatch-grid .swatch-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: #FFFFFF;
+    }
+    @supports (color: contrast-color(red)) {
+      #swatch-grid .swatch-btn.active,
+      #setup-swatch-grid .swatch-btn.active {
+        color: contrast-color(var(--primary-container));
+      }
+    }
     .swatch-dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
 
@@ -726,10 +737,18 @@
     </form>
   </dialog>
 
-  <dialog class="m3-dialog" id="revert-dialog">
+  <dialog class="m3-dialog" id="leave-simple-dialog">
     <form method="dialog">
-      <h3>Simple Mode is mainly for mobile users and devices, however you could still technically use simple mode on desktop, but it's way more simple with way less technical stuff :/. Going back exits Simple Mode, and you'll have to re-enable the setting to restart the setup.</h3>
-      <menu><button type="submit" value="cancel" class="btn-text">Cancel</button><button type="submit" value="proceed" class="btn-filled">Proceed</button></menu>
+      <h3>You are about to leave simple mode</h3>
+      <p>leaving simple mode does not change anything but be in interface that you use and you can always switch back, but be mindful of what you're doing</p>
+      <label class="checkbox-row">
+        <input type="checkbox" id="remind-simple-switch-checkbox" checked />
+        <span>remind me every time I am about to switch or switch back from or to SimpleMode</span>
+      </label>
+      <menu>
+        <button type="submit" value="cancel" class="btn-text">cancel and go back</button>
+        <button type="submit" value="proceed" class="btn-filled">okay and proceed</button>
+      </menu>
     </form>
   </dialog>
 
@@ -813,12 +832,14 @@
     const state = {
       tracks: [], currentIndex: -1, isPlaying: false, endedNeedsRestart: false, activeSource: null,
       repeat: false, saveEverything: false, skipYouTubeAdWarning: false,
-      simpleMode: false, simpleModeSetupComplete: false, christmas: false, accent: 'orange', theme: 'dark'
+      simpleMode: false, simpleModeSetupComplete: false, remindSimpleModeSwitch: true,
+      christmas: false, accent: 'orange', theme: 'dark'
     };
 
     const wizard = { name: '', source: null, ytUrl: '', ytId: null, ytThumb: null, videoFile: null, thumbFile: null, step: '1' };
     let pendingUploadFile = null, pendingThumbFile = null, pendingYouTubeTrack = null, currentVideoUrl = null;
     let player = null, playerReady = false, progressTimer = null, isSeeking = false, endingGuard = false;
+    let pendingSimpleModeTarget = null;
 
     const videoEngine = document.getElementById('local-video-engine');
     videoEngine.loop = false;
@@ -862,7 +883,8 @@
       settingsModal: document.getElementById('settings-modal'), closeSettingsBtn: document.getElementById('close-settings-btn'), doneSettingsBtn: document.getElementById('done-settings-btn'),
       simpleModeToggle: document.getElementById('simple-mode-toggle'), christmasSettingRow: document.getElementById('christmas-setting-row'), christmasModeToggle: document.getElementById('christmas-mode-toggle'),
       saveEverythingToggle: document.getElementById('save-everything-toggle'), swatchGrid: document.getElementById('swatch-grid'),
-      simpleWarningDialog: document.getElementById('simple-warning-dialog'), revertDialog: document.getElementById('revert-dialog'), ytAdDialog: document.getElementById('yt-ad-warning-dialog'),
+      simpleWarningDialog: document.getElementById('simple-warning-dialog'), leaveSimpleDialog: document.getElementById('leave-simple-dialog'),
+      remindSimpleSwitchCheckbox: document.getElementById('remind-simple-switch-checkbox'), ytAdDialog: document.getElementById('yt-ad-warning-dialog'),
       ytRemindCheckbox: document.getElementById('yt-remind-every-time'), revertDesignBtn: document.getElementById('revert-design-btn'), simpleSetupOverlay: document.getElementById('simple-setup-overlay'),
       setupStep1: document.getElementById('setup-step-1'), setupStep2: document.getElementById('setup-step-2'), setupNext1: document.getElementById('setup-next-1'),
       setupNext2: document.getElementById('setup-next-2'), setupThemeSelect: document.getElementById('setup-theme-select'), setupSwatchGrid: document.getElementById('setup-swatch-grid')
@@ -904,6 +926,7 @@
         Object.assign(state, {
           saveEverything: Boolean(saved.saveEverything), skipYouTubeAdWarning: Boolean(saved.skipYouTubeAdWarning),
           simpleMode: Boolean(saved.simpleMode), simpleModeSetupComplete: Boolean(saved.simpleModeSetupComplete),
+          remindSimpleModeSwitch: saved.remindSimpleModeSwitch !== undefined ? Boolean(saved.remindSimpleModeSwitch) : true,
           christmas: Boolean(saved.christmas), accent: saved.accent || 'orange', theme: saved.theme || 'dark',
           repeat: Boolean(saved.repeat), tracks: Array.isArray(saved.tracks) ? saved.tracks : [],
           currentIndex: typeof saved.currentIndex === 'number' ? saved.currentIndex : -1
@@ -916,6 +939,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         saveEverything: state.saveEverything, skipYouTubeAdWarning: state.skipYouTubeAdWarning,
         simpleMode: state.simpleMode, simpleModeSetupComplete: state.simpleModeSetupComplete,
+        remindSimpleModeSwitch: state.remindSimpleModeSwitch,
         christmas: state.christmas, accent: state.accent, theme: state.theme,
         repeat: state.repeat, currentIndex: state.currentIndex,
         tracks: tracksToPersist.map(t => ({ id: t.id, type: t.type, title: t.title, saveLocal: Boolean(t.saveLocal), fileName: t.fileName || null, hasThumb: Boolean(t.hasThumb) }))
@@ -1168,8 +1192,65 @@
     el.openSettingsBtn.addEventListener('click', openSettings); el.navSettingsBtn.addEventListener('click', openSettings);
     el.closeSettingsBtn.addEventListener('click', () => el.settingsModal.classList.remove('open')); el.doneSettingsBtn.addEventListener('click', () => el.settingsModal.classList.remove('open'));
 
-    el.simpleModeToggle.addEventListener('change', (e) => { if (e.target.checked) { e.target.checked = false; el.simpleWarningDialog.returnValue = ''; el.simpleWarningDialog.showModal(); } else { state.simpleMode = state.simpleModeSetupComplete = false; saveState(); applyAppearance(); } });
-    el.simpleWarningDialog.addEventListener('close', () => { if (el.simpleWarningDialog.returnValue !== 'enable') { el.simpleModeToggle.checked = state.simpleMode; return; } state.simpleMode = true; state.simpleModeSetupComplete = false; el.settingsModal.classList.remove('open'); saveState(); applyAppearance(); });
+    function applySimpleModeChange(nextValue) {
+      state.simpleMode = nextValue;
+      if (nextValue) {
+        if (!state.simpleModeSetupComplete) {
+          el.settingsModal.classList.remove('open');
+        }
+      }
+      saveState();
+      applyAppearance();
+    }
+
+    function requestSimpleModeChange(nextValue) {
+      if (nextValue === state.simpleMode) return;
+      if (!state.remindSimpleModeSwitch) {
+        applySimpleModeChange(nextValue);
+        return;
+      }
+      pendingSimpleModeTarget = nextValue;
+      if (!nextValue) {
+        el.remindSimpleSwitchCheckbox.checked = Boolean(state.remindSimpleModeSwitch);
+        el.leaveSimpleDialog.returnValue = '';
+        el.leaveSimpleDialog.showModal();
+      } else {
+        el.simpleWarningDialog.returnValue = '';
+        el.simpleWarningDialog.showModal();
+      }
+    }
+
+    el.simpleModeToggle.addEventListener('change', (e) => {
+      const wanted = e.target.checked;
+      e.target.checked = state.simpleMode;
+      requestSimpleModeChange(wanted);
+    });
+
+    el.simpleWarningDialog.addEventListener('close', () => {
+      const confirmed = el.simpleWarningDialog.returnValue === 'enable';
+      pendingSimpleModeTarget = null;
+      if (!confirmed) {
+        el.simpleModeToggle.checked = state.simpleMode;
+        return;
+      }
+      state.simpleMode = true;
+      state.simpleModeSetupComplete = false;
+      el.settingsModal.classList.remove('open');
+      saveState();
+      applyAppearance();
+    });
+
+    el.leaveSimpleDialog.addEventListener('close', () => {
+      const confirmed = el.leaveSimpleDialog.returnValue === 'proceed';
+      const keepReminder = el.remindSimpleSwitchCheckbox.checked;
+      pendingSimpleModeTarget = null;
+      if (!confirmed) {
+        el.simpleModeToggle.checked = state.simpleMode;
+        return;
+      }
+      state.remindSimpleModeSwitch = keepReminder;
+      applySimpleModeChange(false);
+    });
 
     el.christmasModeToggle.addEventListener('change', (e) => {
       if (state.simpleMode && !state.simpleModeSetupComplete) { e.target.checked = false; return; }
@@ -1183,8 +1264,7 @@
     el.setupSwatchGrid.addEventListener('click', (e) => { const btn = e.target.closest('.swatch-btn'); if (btn) { state.accent = btn.dataset.accent; saveState(); applyAppearance(); } });
     el.setupNext2.addEventListener('click', () => { state.simpleModeSetupComplete = true; saveState(); applyAppearance(); });
 
-    el.revertDesignBtn.addEventListener('click', () => { el.revertDialog.returnValue = ''; el.revertDialog.showModal(); });
-    el.revertDialog.addEventListener('close', () => { if (el.revertDialog.returnValue !== 'proceed') return; state.simpleMode = state.simpleModeSetupComplete = false; saveState(); applyAppearance(); });
+    el.revertDesignBtn.addEventListener('click', () => requestSimpleModeChange(false));
 
     el.saveEverythingToggle.addEventListener('change', (e) => { state.saveEverything = e.target.checked; saveState(); });
     el.swatchGrid.addEventListener('click', (e) => { const btn = e.target.closest('.swatch-btn'); if (!btn) return; if (btn.dataset.mode === 'accent') state.accent = btn.dataset.value; if (btn.dataset.mode === 'theme') state.theme = btn.dataset.value; saveState(); applyAppearance(); });
