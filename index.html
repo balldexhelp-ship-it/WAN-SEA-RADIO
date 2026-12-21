@@ -523,8 +523,8 @@
       <div id="queue-list" class="queue-list"></div>
     </section>
 
-    <!-- Simple Queue -->
-    <section class="card simple-only" id="simple-radio-card">
+    <!-- Simple Queue (Playlist restricted to Simple Mode) -->
+    <section class="card simple-only" id="playlist-panel">
       <div class="section-header">
         <div class="section-left">
           <div class="section-icon"><span class="material-symbols-outlined">queue_music</span></div>
@@ -829,6 +829,13 @@
     const DB_NAME = 'wan_sea_radio_media_db';
     const DB_STORE = 'media';
 
+    const SAMPLE_TRACKS = [
+      { id: 'tqGEpcgroqw', type: 'youtube', title: 'Windows 10 Remix', saveLocal: true },
+      { id: 'PJEmF0FTAtI', type: 'youtube', title: 'Windows 95 Remix 2016', saveLocal: true },
+      { id: 'psKV_D6Tunk', type: 'youtube', title: 'Hello Windows Vista (Vista Sounds Remix) [High Quality]', saveLocal: true },
+      { id: 'uvlijk2qxzI', type: 'youtube', title: 'Windows Longhorn Remix', saveLocal: true }
+    ];
+
     const state = {
       tracks: [], currentIndex: -1, isPlaying: false, endedNeedsRestart: false, activeSource: null,
       repeat: false, saveEverything: false, skipYouTubeAdWarning: false,
@@ -839,7 +846,7 @@
     const wizard = { name: '', source: null, ytUrl: '', ytId: null, ytThumb: null, videoFile: null, thumbFile: null, step: '1' };
     let pendingUploadFile = null, pendingThumbFile = null, pendingYouTubeTrack = null, currentVideoUrl = null;
     let player = null, playerReady = false, progressTimer = null, isSeeking = false, endingGuard = false;
-    let pendingSimpleModeTarget = null;
+    let isSwitchingTrack = false, pendingSimpleModeTarget = null;
 
     const videoEngine = document.getElementById('local-video-engine');
     videoEngine.loop = false;
@@ -879,10 +886,10 @@
       uploadModalForm: document.getElementById('upload-modal-form'), uploadNameInput: document.getElementById('upload-name-input'), uploadFileMeta: document.getElementById('upload-file-meta'),
       pickThumbBtn: document.getElementById('pick-thumb-btn'), thumbFileMeta: document.getElementById('thumb-file-meta'), uploadError: document.getElementById('upload-error'),
       saveLocalWrap: document.getElementById('save-local-checkbox-wrap'), saveLocalCheckbox: document.getElementById('save-local-checkbox'), cancelUploadBtn: document.getElementById('cancel-upload-btn'),
-      queueList: document.getElementById('queue-list'), simpleQueueList: document.getElementById('simple-queue-list'), openSettingsBtn: document.getElementById('open-settings-btn'),
-      settingsModal: document.getElementById('settings-modal'), closeSettingsBtn: document.getElementById('close-settings-btn'), doneSettingsBtn: document.getElementById('done-settings-btn'),
-      simpleModeToggle: document.getElementById('simple-mode-toggle'), christmasSettingRow: document.getElementById('christmas-setting-row'), christmasModeToggle: document.getElementById('christmas-mode-toggle'),
-      saveEverythingToggle: document.getElementById('save-everything-toggle'), swatchGrid: document.getElementById('swatch-grid'),
+      queueList: document.getElementById('queue-list'), playlistPanel: document.getElementById('playlist-panel'), simpleQueueList: document.getElementById('simple-queue-list'),
+      openSettingsBtn: document.getElementById('open-settings-btn'), settingsModal: document.getElementById('settings-modal'), closeSettingsBtn: document.getElementById('close-settings-btn'),
+      doneSettingsBtn: document.getElementById('done-settings-btn'), simpleModeToggle: document.getElementById('simple-mode-toggle'), christmasSettingRow: document.getElementById('christmas-setting-row'),
+      christmasModeToggle: document.getElementById('christmas-mode-toggle'), saveEverythingToggle: document.getElementById('save-everything-toggle'), swatchGrid: document.getElementById('swatch-grid'),
       simpleWarningDialog: document.getElementById('simple-warning-dialog'), leaveSimpleDialog: document.getElementById('leave-simple-dialog'),
       remindSimpleSwitchCheckbox: document.getElementById('remind-simple-switch-checkbox'), ytAdDialog: document.getElementById('yt-ad-warning-dialog'),
       ytRemindCheckbox: document.getElementById('yt-remind-every-time'), revertDesignBtn: document.getElementById('revert-design-btn'), simpleSetupOverlay: document.getElementById('simple-setup-overlay'),
@@ -922,7 +929,11 @@
     function loadState() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (!saved) return;
+        if (!saved) {
+          state.tracks = SAMPLE_TRACKS.map(t => ({ ...t }));
+          state.currentIndex = 0;
+          return;
+        }
         Object.assign(state, {
           saveEverything: Boolean(saved.saveEverything), skipYouTubeAdWarning: Boolean(saved.skipYouTubeAdWarning),
           simpleMode: Boolean(saved.simpleMode), simpleModeSetupComplete: Boolean(saved.simpleModeSetupComplete),
@@ -931,7 +942,14 @@
           repeat: Boolean(saved.repeat), tracks: Array.isArray(saved.tracks) ? saved.tracks : [],
           currentIndex: typeof saved.currentIndex === 'number' ? saved.currentIndex : -1
         });
-      } catch (_) {}
+        if (!state.tracks.length && state.currentIndex === -1) {
+          state.tracks = SAMPLE_TRACKS.map(t => ({ ...t }));
+          state.currentIndex = 0;
+        }
+      } catch (_) {
+        state.tracks = SAMPLE_TRACKS.map(t => ({ ...t }));
+        state.currentIndex = 0;
+      }
     }
 
     function saveState() {
@@ -955,6 +973,9 @@
       document.body.dataset.christmas = String(state.christmas);
       document.body.dataset.simpleMode = String(state.simpleMode);
       document.body.dataset.simpleReady = String(state.simpleMode && state.simpleModeSetupComplete);
+
+      const isSimpleActive = Boolean(state.simpleMode && state.simpleModeSetupComplete);
+      el.playlistPanel.hidden = !isSimpleActive;
 
       el.simpleModeToggle.checked = state.simpleMode;
       el.christmasModeToggle.checked = state.christmas;
@@ -1038,28 +1059,62 @@
       saveState(); updateNowPlayingUI(); updateToggleUI(); renderQueue();
     }
 
-    function stopAllEngines() { videoEngine.pause(); if (playerReady && state.activeSource === 'youtube') player.pauseVideo(); }
-
-    async function playIndex(idx, autoplay = true) {
-      if (idx < 0 || idx >= state.tracks.length) return;
-      state.currentIndex = idx; state.endedNeedsRestart = false; endingGuard = false; const track = state.tracks[idx];
-      saveState(); await updateNowPlayingUI(); renderQueue(); stopAllEngines();
-      if (track.type === 'upload') {
-        state.activeSource = 'local'; let blob = track.sessionVideoFile || null;
-        if (!blob && track.saveLocal) { try { const rec = await getMediaRecord(track.id); if (rec && rec.videoBlob) blob = rec.videoBlob; } catch (_) {} }
-        if (!blob) { el.status.textContent = 'Video unavailable'; state.isPlaying = false; updateToggleUI(); return; }
-        if (currentVideoUrl) URL.revokeObjectURL(currentVideoUrl); currentVideoUrl = URL.createObjectURL(blob);
-        videoEngine.loop = false;
-        videoEngine.src = currentVideoUrl;
-        if (autoplay) { el.status.textContent = 'Loading...'; try { await videoEngine.play(); } catch (_) { el.status.textContent = 'Ready'; } }
-      } else {
-        state.activeSource = 'youtube';
-        if (playerReady) { if (autoplay) { el.status.textContent = 'Loading...'; player.loadVideoById(track.id); } else { player.cueVideoById(track.id); el.status.textContent = 'Ready'; } }
+    function stopAllEngines(exceptType = null) {
+      if (exceptType !== 'local') {
+        videoEngine.pause();
+        videoEngine.removeAttribute('src');
+        videoEngine.load();
+      }
+      if (exceptType !== 'youtube' && playerReady && player.stopVideo) {
+        player.stopVideo();
       }
     }
 
+    async function playIndex(idx, autoplay = true) {
+      if (idx < 0 || idx >= state.tracks.length) return;
+      const normalizedIndex = ((idx % state.tracks.length) + state.tracks.length) % state.tracks.length;
+      state.currentIndex = normalizedIndex;
+      state.endedNeedsRestart = false;
+      endingGuard = false;
+      isSwitchingTrack = true;
+      const track = state.tracks[normalizedIndex];
+      saveState();
+      await updateNowPlayingUI();
+      renderQueue();
+      stopAllEngines(track.type === 'upload' ? 'local' : 'youtube');
+
+      if (track.type === 'upload') {
+        state.activeSource = 'local';
+        if (playerReady && player.stopVideo) player.stopVideo();
+        let blob = track.sessionVideoFile || null;
+        if (!blob && track.saveLocal) { try { const rec = await getMediaRecord(track.id); if (rec && rec.videoBlob) blob = rec.videoBlob; } catch (_) {} }
+        if (!blob) { el.status.textContent = 'Video unavailable'; state.isPlaying = false; updateToggleUI(); isSwitchingTrack = false; return; }
+        if (currentVideoUrl) URL.revokeObjectURL(currentVideoUrl);
+        currentVideoUrl = URL.createObjectURL(blob);
+        videoEngine.loop = false;
+        videoEngine.src = currentVideoUrl;
+        videoEngine.currentTime = 0;
+        if (autoplay) { el.status.textContent = 'Loading...'; try { await videoEngine.play(); } catch (_) { el.status.textContent = 'Ready'; } }
+      } else {
+        state.activeSource = 'youtube';
+        if (playerReady) {
+          if (autoplay) {
+            el.status.textContent = 'Loading...';
+            player.loadVideoById({ videoId: track.id, startSeconds: 0 });
+          } else {
+            player.cueVideoById({ videoId: track.id, startSeconds: 0 });
+            el.status.textContent = 'Ready';
+          }
+        }
+      }
+
+      queueMicrotask(() => {
+        setTimeout(() => { isSwitchingTrack = false; }, 120);
+      });
+    }
+
     function handleTrackEnded() {
-      if (endingGuard) return;
+      if (endingGuard || isSwitchingTrack) return;
       endingGuard = true;
       stopProgressLoop();
 
@@ -1116,9 +1171,9 @@
       player = new YT.Player('yt-player', {
         height: '200', width: '200', playerVars: vars,
         events: {
-          onReady: () => { playerReady = true; const t = state.tracks[state.currentIndex]; if (t && t.type !== 'upload') { state.activeSource = 'youtube'; player.cueVideoById(t.id); } },
+          onReady: () => { playerReady = true; const t = state.tracks[state.currentIndex]; if (t && t.type !== 'upload') { state.activeSource = 'youtube'; player.cueVideoById({ videoId: t.id, startSeconds: 0 }); } },
           onStateChange: (ev) => {
-            if (state.activeSource !== 'youtube') return;
+            if (state.activeSource !== 'youtube' || isSwitchingTrack) return;
             if (ev.data === YT.PlayerState.PLAYING) { endingGuard = false; state.isPlaying = true; state.endedNeedsRestart = false; el.status.textContent = 'Now Playing'; startProgressLoop(); }
             else if (ev.data === YT.PlayerState.PAUSED) { state.isPlaying = false; el.status.textContent = 'Paused'; stopProgressLoop(); }
             else if (ev.data === YT.PlayerState.ENDED) handleTrackEnded(); updateToggleUI();
@@ -1148,7 +1203,12 @@
     [el.repeatBtn, el.fsRepeatBtn].forEach(b => b.addEventListener('click', () => { state.repeat = !state.repeat; saveState(); updateToggleUI(); }));
     bindSeek(el.seekBar); bindSeek(el.fsSeekBar);
 
-    function commitYouTubeTrack(trackObj) { state.tracks.push(trackObj); if (state.currentIndex === -1) { state.currentIndex = 0; state.activeSource = 'youtube'; if (playerReady) player.cueVideoById(trackObj.id); } saveState(); updateNowPlayingUI(); renderQueue(); }
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.setActionHandler('previoustrack', prevTrack);
+      navigator.mediaSession.setActionHandler('nexttrack', nextTrack);
+    }
+
+    function commitYouTubeTrack(trackObj) { state.tracks.push(trackObj); if (state.currentIndex === -1) { state.currentIndex = 0; state.activeSource = 'youtube'; if (playerReady) player.cueVideoById({ videoId: trackObj.id, startSeconds: 0 }); } saveState(); updateNowPlayingUI(); renderQueue(); }
     function queueYouTubeAdd(trackObj) { if (state.skipYouTubeAdWarning) { commitYouTubeTrack(trackObj); return; } pendingYouTubeTrack = trackObj; el.ytRemindCheckbox.checked = true; el.ytAdDialog.returnValue = ''; el.ytAdDialog.showModal(); }
     el.ytAdDialog.addEventListener('close', () => { const trackObj = pendingYouTubeTrack; pendingYouTubeTrack = null; if (!trackObj || el.ytAdDialog.returnValue !== 'confirm') return; state.skipYouTubeAdWarning = !el.ytRemindCheckbox.checked; commitYouTubeTrack(trackObj); });
     el.addForm.addEventListener('submit', (e) => { e.preventDefault(); const id = extractVideoId(el.urlInput.value); if (!id) { el.formError.style.display = 'block'; return; } el.formError.style.display = 'none'; queueYouTubeAdd({ id, type: 'youtube', title: el.titleInput.value.trim() || `Track (${id})`, saveLocal: true }); el.urlInput.value = el.titleInput.value = ''; });
@@ -1194,10 +1254,8 @@
 
     function applySimpleModeChange(nextValue) {
       state.simpleMode = nextValue;
-      if (nextValue) {
-        if (!state.simpleModeSetupComplete) {
-          el.settingsModal.classList.remove('open');
-        }
+      if (nextValue && !state.simpleModeSetupComplete) {
+        el.settingsModal.classList.remove('open');
       }
       saveState();
       applyAppearance();
