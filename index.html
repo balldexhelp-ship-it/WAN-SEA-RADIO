@@ -21,6 +21,7 @@
 
   <style>
     :root {
+      color-scheme: light dark;
       --bg: #141110;
       --surface: #211B18;
       --surface-low: #1A1513;
@@ -49,6 +50,7 @@
     body[data-accent="purple"] { --primary: #C89CFF; --primary-container: #392457; --on-primary: #190E29; --mini-tint: #472A6E; }
 
     body[data-theme="light"] {
+      color-scheme: light;
       --bg: #F6F1EE;
       --surface: #FFFFFF;
       --surface-low: #EFE8E4;
@@ -62,6 +64,86 @@
       --skyline-1: #D6C8C1;
       --skyline-2: #C7B6AE;
       --skyline-3: #B9A69D;
+    }
+
+    body[data-theme="dark"] { color-scheme: dark; }
+
+    /* Christmas Theme (Dark & Light supported; only active when data-christmas="true") */
+    body[data-christmas="true"] {
+      --primary: #BB2528;
+      --primary-container: #165B33;
+      --on-primary: #F7F4EE;
+      --mini-tint: #165B33;
+    }
+
+    body[data-christmas="true"][data-theme="dark"] {
+      --bg: #0F1A15;
+      --surface: #16241D;
+      --surface-low: #111C16;
+      --surface-high: #21362B;
+      --on-surface: #F7F4EE;
+      --on-surface-heading: #FFFFFF;
+      --on-surface-variant: #DCE8E0;
+      --muted: #A4B8AC;
+      --outline: #355444;
+      --danger: #FF8A8A;
+      --primary: #E03A46;
+      --primary-container: #165B33;
+      --on-primary: #FFFFFF;
+      --mini-tint: #1F6B45;
+      --skyline-1: #0D1812;
+      --skyline-2: #162A20;
+      --skyline-3: #2A1216;
+    }
+
+    body[data-christmas="true"][data-theme="light"] {
+      --bg: #F7F4EE;
+      --surface: #FFFFFF;
+      --surface-low: #EFEAE1;
+      --surface-high: #E2ECE5;
+      --on-surface: #16241D;
+      --on-surface-heading: #9E1624;
+      --on-surface-variant: #2E4A3B;
+      --muted: #5A7064;
+      --outline: #C3D4CA;
+      --danger: #A61B29;
+      --primary: #C8102E;
+      --primary-container: #D7ECE0;
+      --on-primary: #FFFFFF;
+      --mini-tint: #B61D2E;
+      --skyline-1: #D6E3DA;
+      --skyline-2: #C2D4C8;
+      --skyline-3: #E6C7CC;
+    }
+
+    body[data-christmas="true"] .auto-progress-fill {
+      background: linear-gradient(90deg, #165B33 0%, #C8102E 52%, #F7F4EE 100%);
+    }
+
+    body[data-christmas="true"] .top-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        #C8102E 0 18px,
+        #F7F4EE 18px 26px,
+        #1F6B45 26px 44px,
+        #F7F4EE 44px 52px
+      );
+      z-index: 3;
+    }
+
+    body[data-christmas="true"] .simple-topbar::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1F6B45, #C8102E, #F7F4EE);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -339,7 +421,7 @@
     }
   </style>
 </head>
-<body data-theme="dark" data-accent="orange" data-simple-mode="false" data-simple-ready="false">
+<body data-theme="dark" data-accent="orange" data-christmas="false" data-simple-mode="false" data-simple-ready="false">
 
   <div id="yt-hidden-wrap"><div id="yt-player"></div></div>
   <video id="local-video-engine" playsinline></video>
@@ -604,7 +686,7 @@
     </div>
   </section>
 
-  <!-- Simple Mode Setup Overlay -->
+  <!-- Simple Mode Setup Overlay (intentionally omits Christmas Theme) -->
   <div class="setup-overlay" id="simple-setup-overlay" aria-modal="true" role="dialog">
     <div class="setup-step active" id="setup-step-1">
       <div class="welcome-hero">
@@ -696,6 +778,10 @@
           <div><div class="setting-title">Simple Mode</div><div class="setting-desc">Switch to the mobile-first Simple Radio experience with a quick setup.</div></div>
           <label class="switch"><input type="checkbox" id="simple-mode-toggle" /><span class="switch-slider"></span></label>
         </div>
+        <div class="setting-row" id="christmas-setting-row">
+          <div><div class="setting-title">Christmas Theme</div><div class="setting-desc">Festive red, evergreen, and snow-white colors with an updated beam in Dark or Light mode.</div></div>
+          <label class="switch"><input type="checkbox" id="christmas-mode-toggle" /><span class="switch-slider"></span></label>
+        </div>
         <div class="setting-row">
           <div><div class="setting-title">Save absolutely everything including YouTube links with local storage</div><div class="setting-desc">Saves YouTube links and uploads in local storage.</div></div>
           <label class="switch"><input type="checkbox" id="save-everything-toggle" /><span class="switch-slider"></span></label>
@@ -720,14 +806,14 @@
 
   <script>
     const FALLBACK_THUMB = 'https://i.postimg.cc/6Q6TBLNj/Untitled5-20261220123345.png';
-    const STORAGE_KEY = 'wan_sea_radio_data_v9';
+    const STORAGE_KEY = 'wan_sea_radio_data_v10';
     const DB_NAME = 'wan_sea_radio_media_db';
     const DB_STORE = 'media';
 
     const state = {
       tracks: [], currentIndex: -1, isPlaying: false, endedNeedsRestart: false, activeSource: null,
       repeat: false, saveEverything: false, skipYouTubeAdWarning: false,
-      simpleMode: false, simpleModeSetupComplete: false, accent: 'orange', theme: 'dark'
+      simpleMode: false, simpleModeSetupComplete: false, christmas: false, accent: 'orange', theme: 'dark'
     };
 
     const wizard = { name: '', source: null, ytUrl: '', ytId: null, ytThumb: null, videoFile: null, thumbFile: null, step: '1' };
@@ -774,7 +860,8 @@
       saveLocalWrap: document.getElementById('save-local-checkbox-wrap'), saveLocalCheckbox: document.getElementById('save-local-checkbox'), cancelUploadBtn: document.getElementById('cancel-upload-btn'),
       queueList: document.getElementById('queue-list'), simpleQueueList: document.getElementById('simple-queue-list'), openSettingsBtn: document.getElementById('open-settings-btn'),
       settingsModal: document.getElementById('settings-modal'), closeSettingsBtn: document.getElementById('close-settings-btn'), doneSettingsBtn: document.getElementById('done-settings-btn'),
-      simpleModeToggle: document.getElementById('simple-mode-toggle'), saveEverythingToggle: document.getElementById('save-everything-toggle'), swatchGrid: document.getElementById('swatch-grid'),
+      simpleModeToggle: document.getElementById('simple-mode-toggle'), christmasSettingRow: document.getElementById('christmas-setting-row'), christmasModeToggle: document.getElementById('christmas-mode-toggle'),
+      saveEverythingToggle: document.getElementById('save-everything-toggle'), swatchGrid: document.getElementById('swatch-grid'),
       simpleWarningDialog: document.getElementById('simple-warning-dialog'), revertDialog: document.getElementById('revert-dialog'), ytAdDialog: document.getElementById('yt-ad-warning-dialog'),
       ytRemindCheckbox: document.getElementById('yt-remind-every-time'), revertDesignBtn: document.getElementById('revert-design-btn'), simpleSetupOverlay: document.getElementById('simple-setup-overlay'),
       setupStep1: document.getElementById('setup-step-1'), setupStep2: document.getElementById('setup-step-2'), setupNext1: document.getElementById('setup-next-1'),
@@ -817,8 +904,8 @@
         Object.assign(state, {
           saveEverything: Boolean(saved.saveEverything), skipYouTubeAdWarning: Boolean(saved.skipYouTubeAdWarning),
           simpleMode: Boolean(saved.simpleMode), simpleModeSetupComplete: Boolean(saved.simpleModeSetupComplete),
-          accent: saved.accent || 'orange', theme: saved.theme || 'dark', repeat: Boolean(saved.repeat),
-          tracks: Array.isArray(saved.tracks) ? saved.tracks : [],
+          christmas: Boolean(saved.christmas), accent: saved.accent || 'orange', theme: saved.theme || 'dark',
+          repeat: Boolean(saved.repeat), tracks: Array.isArray(saved.tracks) ? saved.tracks : [],
           currentIndex: typeof saved.currentIndex === 'number' ? saved.currentIndex : -1
         });
       } catch (_) {}
@@ -828,17 +915,31 @@
       const tracksToPersist = state.tracks.filter(t => t.type === 'upload' ? t.saveLocal : (state.saveEverything || state.simpleMode));
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         saveEverything: state.saveEverything, skipYouTubeAdWarning: state.skipYouTubeAdWarning,
-        simpleMode: state.simpleMode, simpleModeSetupComplete: state.simpleModeSetupComplete, accent: state.accent, theme: state.theme,
+        simpleMode: state.simpleMode, simpleModeSetupComplete: state.simpleModeSetupComplete,
+        christmas: state.christmas, accent: state.accent, theme: state.theme,
         repeat: state.repeat, currentIndex: state.currentIndex,
         tracks: tracksToPersist.map(t => ({ id: t.id, type: t.type, title: t.title, saveLocal: Boolean(t.saveLocal), fileName: t.fileName || null, hasThumb: Boolean(t.hasThumb) }))
       }));
     }
 
     function applyAppearance() {
-      document.body.dataset.accent = state.accent; document.body.dataset.theme = state.theme;
-      document.body.dataset.simpleMode = String(state.simpleMode); document.body.dataset.simpleReady = String(state.simpleMode && state.simpleModeSetupComplete);
-      el.simpleModeToggle.checked = state.simpleMode; el.saveEverythingToggle.checked = state.saveEverything;
-      el.saveLocalWrap.style.display = (state.saveEverything || state.simpleMode) ? 'none' : 'flex'; el.setupThemeSelect.value = state.theme;
+      const canUseChristmas = !(state.simpleMode && !state.simpleModeSetupComplete);
+      if (!canUseChristmas && state.christmas) state.christmas = false;
+
+      document.body.dataset.accent = state.accent;
+      document.body.dataset.theme = state.theme;
+      document.body.dataset.christmas = String(state.christmas);
+      document.body.dataset.simpleMode = String(state.simpleMode);
+      document.body.dataset.simpleReady = String(state.simpleMode && state.simpleModeSetupComplete);
+
+      el.simpleModeToggle.checked = state.simpleMode;
+      el.christmasModeToggle.checked = state.christmas;
+      el.christmasSettingRow.style.display = canUseChristmas ? 'flex' : 'none';
+      el.christmasModeToggle.disabled = !canUseChristmas;
+
+      el.saveEverythingToggle.checked = state.saveEverything;
+      el.saveLocalWrap.style.display = (state.saveEverything || state.simpleMode) ? 'none' : 'flex';
+      el.setupThemeSelect.value = state.theme;
       document.querySelectorAll('#swatch-grid .swatch-btn').forEach(btn => btn.classList.toggle('active', (btn.dataset.mode === 'accent' && btn.dataset.value === state.accent) || (btn.dataset.mode === 'theme' && btn.dataset.value === state.theme)));
       document.querySelectorAll('#setup-swatch-grid .swatch-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.accent === state.accent));
       if (state.simpleMode && !state.simpleModeSetupComplete) { el.setupStep1.classList.add('active'); el.setupStep2.classList.remove('active'); el.simpleSetupOverlay.classList.add('open'); }
@@ -1069,6 +1170,13 @@
 
     el.simpleModeToggle.addEventListener('change', (e) => { if (e.target.checked) { e.target.checked = false; el.simpleWarningDialog.returnValue = ''; el.simpleWarningDialog.showModal(); } else { state.simpleMode = state.simpleModeSetupComplete = false; saveState(); applyAppearance(); } });
     el.simpleWarningDialog.addEventListener('close', () => { if (el.simpleWarningDialog.returnValue !== 'enable') { el.simpleModeToggle.checked = state.simpleMode; return; } state.simpleMode = true; state.simpleModeSetupComplete = false; el.settingsModal.classList.remove('open'); saveState(); applyAppearance(); });
+
+    el.christmasModeToggle.addEventListener('change', (e) => {
+      if (state.simpleMode && !state.simpleModeSetupComplete) { e.target.checked = false; return; }
+      state.christmas = e.target.checked;
+      saveState();
+      applyAppearance();
+    });
 
     el.setupNext1.addEventListener('click', () => { el.setupStep1.classList.remove('active'); el.setupStep2.classList.add('active'); });
     el.setupThemeSelect.addEventListener('change', (e) => { state.theme = e.target.value; saveState(); applyAppearance(); });
